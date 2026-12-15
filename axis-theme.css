@@ -1,0 +1,719 @@
+/* ==========================================================================
+   Pharma Trends UA · AstraPharm — Axis Visual Theme (Drop-In Override)
+   Основано на системе Пульт v4 / Аксис (морская волна, тёмное стекло,
+   обводка 1.1px с мягким неоновым ореолом, контраст WCAG AA >= 4.5:1).
+   Подключается сразу ПОСЛЕ штатного styles.css.
+   ========================================================================== */
+
+:root,
+:root[data-theme='dark'],
+:root[data-theme='axis-deep'] {
+  color-scheme: dark;
+
+  /* Axis v4 core palette */
+  --ax-turq: #5ee6f0;
+  --ax-turq-t: #8eeef4;
+  --ax-on-turq: #063a3e;
+  --ax-purp: #f062ff;
+  --ax-purp-t: #f9c0ff;
+  --ax-soul: #8fb4ff;
+  --ax-soul-t: #c7daff;
+  --ax-ok: #7cf7a8;
+  --ax-warn: #ffe066;
+  --ax-bad: #ff7a7a;
+  --ax-bad-t: #ffc3c3;
+
+  --ax-stroke: 1.1px;
+  --ax-glow-r: 6.6px;
+  --ax-r-card: 20px;
+  --ax-r-tile: 14px;
+  --ax-r-btn: 12px;
+  --ax-spring: cubic-bezier(0.3, 1.4, 0.5, 1);
+  --ax-ease: cubic-bezier(0.2, 0.9, 0.3, 1);
+
+  /* Overridden Pharma Trends tokens (Axis Deep — глубокая морская волна) */
+  --bg-900: #0a2224;
+  --bg-850: rgba(6, 38, 42, 0.82);
+  --bg-800: rgba(6, 38, 42, 0.64);
+  --bg-750: rgba(14, 62, 66, 0.78);
+
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.9);
+  --text-muted: rgba(255, 255, 255, 0.78);
+
+  --accent: var(--ax-turq);
+  --accent-warm: var(--ax-warn);
+  --number-blue: var(--ax-turq);
+  --number-blue-hover: #7df0f8;
+  --number-on-blue: var(--ax-on-turq);
+  --fill-blue: var(--ax-turq);
+
+  --border: rgba(94, 230, 240, 0.36);
+  --surface-layer: rgba(6, 38, 42, 0.64);
+  --surface-border: rgba(94, 230, 240, 0.52);
+  --surface-header-border: rgba(255, 255, 255, 0.16);
+
+  --column-shadow:
+    0 0 var(--ax-glow-r) rgba(94, 230, 240, 0.24),
+    inset 0 0 var(--ax-glow-r) rgba(94, 230, 240, 0.08),
+    0 16px 36px rgba(3, 18, 20, 0.36);
+  --column-row-border: rgba(255, 255, 255, 0.14);
+  --column-row-odd-bg: rgba(255, 255, 255, 0.035);
+  --column-row-even-bg: rgba(6, 38, 42, 0.42);
+  --row-hover-bg: rgba(94, 230, 240, 0.08);
+
+  --chip-bg: rgba(6, 38, 42, 0.68);
+  --chip-border: rgba(255, 255, 255, 0.2);
+  --control-bg: rgba(6, 38, 42, 0.72);
+  --control-border: rgba(94, 230, 240, 0.52);
+
+  --active-soft-bg: color-mix(in oklab, var(--ax-turq) 18%, rgba(6, 38, 42, 0.75));
+  --active-soft-color: var(--ax-turq-t);
+  --filter-active-header-bg: rgba(6, 48, 52, 0.88);
+  --exclude-bg: color-mix(in oklab, var(--ax-bad) 18%, rgba(6, 38, 42, 0.78));
+  --exclude-border: rgba(255, 122, 122, 0.48);
+
+  --modal-bg: #082b2e;
+  --backdrop: rgba(3, 20, 22, 0.74);
+  --shadow-pop: 0 20px 60px rgba(2, 14, 16, 0.62);
+
+  /* Stream -> Axis accent mapping */
+  --lane-regulator-bg: color-mix(in oklab, var(--ax-warn) 16%, rgba(6, 38, 42, 0.72));
+  --lane-regulator-border: rgba(255, 224, 102, 0.55);
+  --lane-regulator-color: #fff0a8;
+
+  --lane-market-bg: color-mix(in oklab, var(--ax-turq) 16%, rgba(6, 38, 42, 0.72));
+  --lane-market-border: rgba(94, 230, 240, 0.58);
+  --lane-market-color: var(--ax-turq-t);
+
+  --lane-global-bg: color-mix(in oklab, var(--ax-soul) 18%, rgba(6, 38, 42, 0.72));
+  --lane-global-border: rgba(143, 180, 255, 0.58);
+  --lane-global-color: var(--ax-soul-t);
+
+  --lane-competitor-bg: color-mix(in oklab, var(--ax-purp) 18%, rgba(6, 38, 42, 0.72));
+  --lane-competitor-border: rgba(240, 98, 255, 0.58);
+  --lane-competitor-color: var(--ax-purp-t);
+
+  --signal-hot: #ffe066;
+  --signal-high: var(--ax-turq-t);
+  --signal-mid: rgba(255, 255, 255, 0.88);
+  --signal-low: rgba(255, 255, 255, 0.76);
+
+  --status-ok: var(--ax-ok);
+  --status-warn: var(--ax-warn);
+  --status-error: var(--ax-bad-t);
+  --focus: var(--ax-turq);
+
+  --ax-page-bg:
+    radial-gradient(1150px 560px at 50% -140px, rgba(53, 163, 156, 0.38), transparent 72%),
+    linear-gradient(180deg, #0d2a2b 0%, #113536 48%, #0a2224 100%);
+  --ax-pill-on-wave: rgba(6, 38, 42, 0.74);
+  --ax-border-rim: rgba(94, 230, 240, 0.58);
+  --ax-border-rim-strong: rgba(94, 230, 240, 0.9);
+}
+
+/* Axis Bright — фирменная яркая морская волна Пульта v4 (#35A39C -> #2A8A84) */
+:root[data-theme='axis-bright'] {
+  color-scheme: dark;
+
+  --bg-900: #2a8a84;
+  --bg-850: rgba(6, 38, 42, 0.86);
+  --bg-800: rgba(6, 38, 42, 0.62);
+  --bg-750: rgba(6, 38, 42, 0.78);
+
+  --surface-layer: rgba(6, 38, 42, 0.62);
+  --surface-border: rgba(94, 230, 240, 0.9);
+  --column-row-odd-bg: rgba(6, 38, 42, 0.28);
+  --column-row-even-bg: rgba(6, 38, 42, 0.44);
+  --row-hover-bg: rgba(6, 38, 42, 0.66);
+  --chip-bg: rgba(6, 38, 42, 0.76);
+  --control-bg: rgba(6, 38, 42, 0.76);
+  --control-border: rgba(94, 230, 240, 0.9);
+
+  --column-shadow:
+    0 0 var(--ax-glow-r) rgba(94, 230, 240, 0.5),
+    inset 0 0 var(--ax-glow-r) rgba(94, 230, 240, 0.13);
+
+  --ax-page-bg: linear-gradient(180deg, #35a39c 0%, #2e968f 55%, #2a8a84 100%);
+  --ax-pill-on-wave: rgba(6, 38, 42, 0.78);
+  --ax-border-rim: rgba(94, 230, 240, 0.9);
+  --ax-border-rim-strong: #5ee6f0;
+}
+
+/* Light — чистый светлый режим в морской гамме с контрастом >= 4.5:1 */
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --ax-turq: #0d7477;
+  --ax-turq-t: #09585b;
+  --ax-on-turq: #ffffff;
+  --ax-purp: #9d1b87;
+  --ax-purp-t: #7e146c;
+  --ax-soul: #2f54b8;
+  --ax-soul-t: #234196;
+  --ax-ok: #047857;
+  --ax-warn: #92400e;
+  --ax-bad: #b91c1c;
+  --ax-bad-t: #991b1b;
+
+  --bg-900: #ebf5f4;
+  --bg-850: #f6fbfa;
+  --bg-800: #ffffff;
+  --bg-750: #e0f1ef;
+
+  --text-primary: #062c30;
+  --text-secondary: #1e494d;
+  --text-muted: #396266;
+
+  --accent: #0d7477;
+  --accent-warm: #b45309;
+  --number-blue: #0d7477;
+  --number-blue-hover: #09585b;
+  --number-on-blue: #ffffff;
+  --fill-blue: #0d7477;
+
+  --border: rgba(13, 116, 119, 0.28);
+  --surface-layer: rgba(255, 255, 255, 0.94);
+  --surface-border: rgba(13, 116, 119, 0.24);
+  --surface-header-border: rgba(13, 116, 119, 0.14);
+  --column-shadow: 0 12px 30px rgba(6, 44, 48, 0.08);
+  --column-row-border: rgba(13, 116, 119, 0.11);
+  --column-row-odd-bg: rgba(13, 116, 119, 0.018);
+  --column-row-even-bg: rgba(13, 116, 119, 0.042);
+  --row-hover-bg: rgba(13, 116, 119, 0.08);
+
+  --chip-bg: rgba(13, 116, 119, 0.08);
+  --chip-border: rgba(13, 116, 119, 0.24);
+  --control-bg: rgba(255, 255, 255, 0.94);
+  --control-border: rgba(13, 116, 119, 0.28);
+
+  --active-soft-bg: rgba(13, 116, 119, 0.12);
+  --active-soft-color: #09585b;
+  --filter-active-header-bg: #dff1ef;
+  --exclude-bg: rgba(185, 28, 28, 0.1);
+  --exclude-border: rgba(185, 28, 28, 0.32);
+
+  --modal-bg: #ffffff;
+  --backdrop: rgba(6, 44, 48, 0.42);
+  --shadow-pop: 0 18px 56px rgba(6, 44, 48, 0.18);
+
+  --lane-regulator-bg: rgba(217, 119, 6, 0.12);
+  --lane-regulator-border: rgba(180, 83, 9, 0.36);
+  --lane-regulator-color: #92400e;
+
+  --lane-market-bg: rgba(13, 116, 119, 0.11);
+  --lane-market-border: rgba(13, 116, 119, 0.36);
+  --lane-market-color: #09585b;
+
+  --lane-global-bg: rgba(47, 84, 184, 0.1);
+  --lane-global-border: rgba(47, 84, 184, 0.34);
+  --lane-global-color: #234196;
+
+  --lane-competitor-bg: rgba(157, 27, 135, 0.1);
+  --lane-competitor-border: rgba(157, 27, 135, 0.34);
+  --lane-competitor-color: #7e146c;
+
+  --signal-hot: #b45309;
+  --signal-high: #09585b;
+  --signal-mid: #1e494d;
+  --signal-low: #396266;
+  --status-ok: #047857;
+  --status-warn: #92400e;
+  --status-error: #b91c1c;
+  --focus: #0d7477;
+
+  --ax-page-bg: linear-gradient(180deg, #ebf5f4 0%, #e1f0ee 100%);
+  --ax-pill-on-wave: rgba(255, 255, 255, 0.92);
+  --ax-border-rim: rgba(13, 116, 119, 0.24);
+  --ax-border-rim-strong: rgba(13, 116, 119, 0.58);
+}
+
+/* ------------------------------------------------------------------ Canvas */
+
+body {
+  background: var(--ax-page-bg);
+  background-attachment: fixed;
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* ------------------------------------------------------------------ Topline */
+
+.brand-mark-tile {
+  fill: rgba(6, 38, 42, 0.86);
+  stroke: var(--ax-turq);
+  stroke-width: 1.4;
+}
+
+:root[data-theme='light'] .brand-mark-tile {
+  fill: #0d7477;
+  stroke: #09585b;
+}
+
+.brand-mark-cross {
+  fill: #ffffff;
+}
+
+.brand-mark-trend {
+  stroke: var(--ax-turq);
+}
+
+:root[data-theme='light'] .brand-mark-trend {
+  stroke: #ffe066;
+}
+
+.brand-mark-dot {
+  fill: var(--ax-purp);
+}
+
+/* Мелкий статус и дата на яркой морской волне — всегда на тёмной стеклянной плашке */
+.brand-status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.65rem;
+  padding: 0.14rem 0.65rem;
+  border-radius: 999px;
+  background: var(--ax-pill-on-wave);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--text-secondary);
+}
+
+:root[data-theme='light'] .brand-status {
+  border-color: var(--chip-border);
+}
+
+.health-badge {
+  min-height: 1.75rem;
+  padding: 0.18rem 0.7rem;
+  background: var(--ax-pill-on-wave);
+  border: var(--ax-stroke) solid var(--ax-border-rim);
+  color: var(--text-primary);
+  transition: transform 0.22s var(--ax-spring), border-color 0.15s;
+}
+
+.health-badge:active {
+  transform: scale(0.97);
+}
+
+.sort-tabs {
+  --top-control-height: 2.85rem;
+  border: var(--ax-stroke) solid var(--ax-border-rim-strong);
+  border-radius: 20px;
+  background: var(--ax-pill-on-wave);
+  box-shadow: var(--column-shadow);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.sort-tab {
+  min-height: 40px;
+  border-radius: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: transform 0.25s var(--ax-spring), background 0.18s, color 0.18s;
+}
+
+.sort-tab:active {
+  transform: scale(0.97);
+}
+
+.sort-tab.active {
+  background: var(--ax-turq);
+  color: var(--ax-on-turq);
+  box-shadow: 0 0 10px color-mix(in oklab, var(--ax-turq) 42%, transparent);
+}
+
+.view-toggle-btn {
+  min-width: 44px;
+  min-height: 44px;
+  background: var(--ax-pill-on-wave);
+  border: var(--ax-stroke) solid var(--ax-border-rim);
+  color: var(--text-secondary);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform 0.25s var(--ax-spring), background 0.18s, border-color 0.18s;
+}
+
+.view-toggle-btn:active {
+  transform: scale(0.97);
+}
+
+.view-toggle-btn.is-active {
+  background: var(--ax-turq);
+  border-color: var(--ax-turq);
+  color: var(--ax-on-turq);
+  box-shadow: 0 0 10px color-mix(in oklab, var(--ax-turq) 45%, transparent);
+}
+
+/* ------------------------------------------------------------------ Search */
+
+.feed-search-input-wrapper {
+  min-height: 48px;
+  border-radius: var(--ax-r-tile);
+  background: var(--surface-layer);
+  border: var(--ax-stroke) solid var(--ax-border-rim);
+  box-shadow: var(--column-shadow);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.feed-search-input-wrapper:focus-within {
+  border-color: var(--ax-turq);
+  box-shadow:
+    0 0 0 3px color-mix(in oklab, var(--ax-turq) 22%, transparent),
+    0 0 var(--ax-glow-r) color-mix(in oklab, var(--ax-turq) 50%, transparent);
+}
+
+.feed-search-kbd {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-secondary);
+}
+
+/* ------------------------------------------------------------------ Top Signals */
+
+.highlight-heading,
+.kanban-toolbar .column-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.72rem;
+  border-radius: 999px;
+  background: var(--ax-pill-on-wave);
+  color: var(--ax-turq-t);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+:root[data-theme='light'] .highlight-heading,
+:root[data-theme='light'] .kanban-toolbar .column-tag {
+  color: var(--ax-turq);
+  border-color: var(--chip-border);
+}
+
+.highlight-collapse {
+  min-height: 36px;
+  padding: 0.35rem 0.85rem;
+  background: var(--ax-pill-on-wave);
+  border: var(--ax-stroke) solid var(--ax-border-rim);
+  color: var(--text-primary);
+}
+
+.highlight-card {
+  border-radius: var(--ax-r-card);
+  background: var(--surface-layer);
+  border: var(--ax-stroke) solid var(--ax-border-rim);
+  box-shadow: var(--column-shadow);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform 0.22s var(--ax-spring), border-color 0.2s, box-shadow 0.2s;
+}
+
+.highlight-card[data-lane='global'],
+.highlight-card:has(.lane--global) {
+  border-color: var(--lane-global-border);
+}
+
+.highlight-card[data-lane='regulator'],
+.highlight-card:has(.lane--regulator) {
+  border-color: var(--lane-regulator-border);
+}
+
+.highlight-card[data-lane='competitor'],
+.highlight-card:has(.lane--competitor) {
+  border-color: var(--lane-competitor-border);
+}
+
+.highlight-card.is-hot {
+  border-color: rgba(240, 98, 255, 0.88);
+  box-shadow:
+    0 0 var(--ax-glow-r) rgba(240, 98, 255, 0.45),
+    inset 0 0 var(--ax-glow-r) rgba(240, 98, 255, 0.12);
+}
+
+.highlight-card.is-hot::before {
+  height: 3px;
+  background: linear-gradient(90deg, var(--ax-purp), var(--ax-warn), transparent 85%);
+}
+
+.highlight-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--ax-turq);
+}
+
+.highlight-rank {
+  background: var(--ax-turq);
+  color: var(--ax-on-turq);
+}
+
+.highlight-card.is-hot .highlight-rank {
+  background: color-mix(in oklab, var(--ax-warn) 24%, rgba(6, 38, 42, 0.85));
+  color: var(--ax-warn);
+  box-shadow: inset 0 0 0 1px rgba(255, 224, 102, 0.65);
+}
+
+:root[data-theme='light'] .highlight-card.is-hot .highlight-rank {
+  background: rgba(217, 119, 6, 0.14);
+  color: #92400e;
+}
+
+/* ------------------------------------------------------------------ Feed & Columns */
+
+.column {
+  border-radius: var(--ax-r-card);
+  background: var(--surface-layer);
+  border: var(--ax-stroke) solid var(--ax-border-rim);
+  box-shadow: var(--column-shadow);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.kanban-column[data-choice='lane:regulator'] {
+  border-color: var(--lane-regulator-border);
+}
+
+.kanban-column[data-choice='lane:market_ua'] {
+  border-color: var(--lane-market-border);
+}
+
+.kanban-column[data-choice='lane:global'] {
+  border-color: var(--lane-global-border);
+}
+
+.kanban-column[data-choice='lane:competitor'] {
+  border-color: var(--lane-competitor-border);
+}
+
+.column-title {
+  color: var(--ax-turq-t);
+  letter-spacing: 0.08em;
+}
+
+:root[data-theme='light'] .column-title {
+  color: var(--ax-turq);
+}
+
+.filter-toggle,
+.filter-reset,
+.restore-hidden {
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border-radius: var(--ax-r-btn);
+  border: var(--ax-stroke) solid var(--ax-border-rim);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.filter-reset {
+  width: 44px;
+  padding: 0;
+}
+
+.filter-toggle[aria-expanded='true'] {
+  background: var(--ax-turq);
+  border-color: var(--ax-turq);
+  color: var(--ax-on-turq);
+}
+
+.feed-item {
+  border-radius: var(--ax-r-tile);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--column-row-border);
+}
+
+.feed-item:hover {
+  border-color: var(--ax-border-rim);
+}
+
+.rank-chip {
+  min-width: 36px;
+  height: 36px;
+  background: var(--ax-turq);
+  color: var(--ax-on-turq);
+  font-weight: 700;
+}
+
+/* UX-фикс: длинные заголовки дайджестов не раздувают ленту на 8-9 строк */
+.feed-title-link {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ai-mark {
+  background: color-mix(in oklab, var(--ax-purp) 20%, rgba(6, 38, 42, 0.85));
+  color: var(--ax-purp-t);
+  border: 1px solid color-mix(in oklab, var(--ax-purp) 52%, transparent);
+}
+
+:root[data-theme='light'] .ai-mark {
+  background: rgba(157, 27, 135, 0.12);
+  color: #7e146c;
+  border-color: rgba(157, 27, 135, 0.35);
+}
+
+/* UX-фикс: ровная сетка метаданных без одиноких точек переноса на мобильном */
+.feed-meta {
+  gap: 0.4rem 0.55rem;
+}
+
+.reason-chips {
+  gap: 0.3rem;
+}
+
+.reason {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--text-secondary);
+  font-size: 0.74rem;
+}
+
+:root[data-theme='light'] .reason {
+  background: rgba(13, 116, 119, 0.06);
+  border-color: rgba(13, 116, 119, 0.18);
+}
+
+.reason + .reason::before {
+  content: none;
+  margin: 0;
+}
+
+.sources-toggle {
+  color: var(--ax-turq-t);
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+}
+
+:root[data-theme='light'] .sources-toggle {
+  color: var(--ax-turq);
+}
+
+/* Доступная зона нажатия >= 44px */
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  color: var(--text-secondary);
+}
+
+.feed-item--compact .icon-btn {
+  width: 40px;
+  height: 40px;
+}
+
+.sources-panel {
+  border-radius: var(--ax-r-tile);
+  background: rgba(6, 38, 42, 0.78);
+  border: 1px solid var(--ax-border-rim);
+}
+
+:root[data-theme='light'] .sources-panel {
+  background: #f4faf9;
+}
+
+/* ------------------------------------------------------------------ Filters */
+
+.feed-filters {
+  border-radius: var(--ax-r-tile);
+  background: rgba(6, 38, 42, 0.76);
+  border: 1px solid var(--ax-border-rim);
+}
+
+:root[data-theme='light'] .feed-filters {
+  background: #f4faf9;
+}
+
+.feed-filter-trigger {
+  min-height: 44px;
+  border-radius: var(--ax-r-btn);
+}
+
+.feed-filter-trigger.has-selection,
+.feed-filter-applied {
+  background: var(--active-soft-bg);
+  border-color: var(--ax-turq);
+}
+
+/* ------------------------------------------------------------------ Footer & Dialog */
+
+.site-footer {
+  padding: 0.75rem 1rem;
+  border-radius: var(--ax-r-card);
+  background: var(--ax-pill-on-wave);
+  border: var(--ax-stroke) solid var(--ax-border-rim);
+  color: var(--text-secondary);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.theme-switch {
+  border-color: var(--ax-border-rim);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.theme-switch button {
+  min-height: 36px;
+  color: var(--text-secondary);
+}
+
+.theme-switch button[aria-pressed='true'] {
+  background: var(--ax-turq);
+  color: var(--ax-on-turq);
+}
+
+.footer-pill {
+  min-height: 40px;
+  border-color: var(--ax-border-rim);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.health-dialog {
+  border-radius: var(--ax-r-card);
+  border: var(--ax-stroke) solid var(--ax-border-rim-strong);
+  box-shadow:
+    0 0 16px color-mix(in oklab, var(--ax-turq) 28%, transparent),
+    var(--shadow-pop);
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.dialog-close {
+  width: 44px;
+  height: 44px;
+}
+
+/* ------------------------------------------------------------------ Accessibility */
+
+@media (forced-colors: active) {
+  .highlight-card,
+  .column,
+  .feed-item,
+  .sort-tabs,
+  .site-footer,
+  .health-dialog {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

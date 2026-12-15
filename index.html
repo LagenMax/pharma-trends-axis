@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="axis-deep">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <script>
+    (function () {
+      var theme = 'axis-deep';
+      try {
+        var saved = localStorage.getItem('pt-axis-theme');
+        if (saved === 'axis-deep' || saved === 'axis-bright' || saved === 'light') {
+          theme = saved;
+        }
+      } catch (e) {}
+      document.documentElement.setAttribute('data-theme', theme);
+      var meta = document.querySelector('meta[name="color-scheme"]');
+      if (meta) meta.content = theme === 'light' ? 'light' : 'dark';
+    })();
+  </script>
+  <title>PHARMA TRENDS · UA · AstraPharm — Axis Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    @layer base, theme, components, utilities;
+
+    @layer theme {
+      :root {
+        --font: 'Onest', -apple-system, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+        --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+        /* Axis v4 core tokens */
+        --ax-turq: #5ee6f0;
+        --ax-turq-t: #8eeef4;
+        --ax-on-turq: #063a3e;
+        --ax-purp: #f062ff;
+        --ax-purp-t: #f9c0ff;
+        --ax-soul: #8fb4ff;
+        --ax-soul-t: #c7daff;
+        --ax-ok: #7cf7a8;
+        --ax-warn: #ffe066;
+        --ax-bad: #ff7a7a;
+        --ax-bad-t: #ffc3c3;
+
+        --stroke: 1.1px;
+        --glow-r: 6.6px;
+        --r-card: 20px;
+        --r-tile: 14px;
+        --r-btn: 12px;
+        --r-pill: 999px;
+        --spring: cubic-bezier(0.3, 1.4, 0.5, 1);
+        --ease: cubic-bezier(0.2, 0.9, 0.3, 1);
+
+        color-scheme: dark;
+        --page-bg:
+          radial-gradient(1150px 560px at 50% -140px, rgba(53, 163, 156, 0.36), transparent 72%),
+          linear-gradient(180deg, #0d2a2b 0%, #113536 48%, #0a2224 100%);
+        --glass: rgba(6, 38, 42, 0.64);
+        --glass-strong: rgba(6, 38, 42, 0.84);
+        --glass-bar: rgba(6, 38, 42, 0.74);
+        --tile: rgba(255, 255, 255, 0.045);
+        --tile-alt: rgba(6, 38, 42, 0.44);
+        --tile-hover: rgba(94, 230, 240, 0.085);
+        --hair: rgba(255, 255, 255, 0.14);
+        --rim: rgba(94, 230, 240, 0.54);
+        --rim-strong: rgba(94, 230, 240, 0.9);
+        --shadow-card:
+          0 0 var(--glow-r) rgba(94, 230, 240, 0.24),
+          inset 0 0 var(--glow-r) rgba(94, 230, 240, 0.08),
+          0 16px 36px rgba(3, 18, 20, 0.36);
+
+        --text: #ffffff;
+        --text2: rgba(255, 255, 255, 0.9);
+        --nt: rgba(255, 255, 255, 0.78);
+        --modal-bg: #082b2e;
+        --backdrop: rgba(3, 20, 22, 0.76);
+      }
+
+      :root[data-theme='axis-bright'] {
+        color-scheme: dark;
+        --page-bg: linear-gradient(180deg, #35a39c 0%, #2e968f 55%, #2a8a84 100%);
+        --glass: rgba(6, 38, 42, 0.62);
+        --glass-strong: rgba(6, 38, 42, 0.86);
+        --glass-bar: rgba(6, 38, 42, 0.78);
+        --tile: rgba(6, 38, 42, 0.34);
+        --tile-alt: rgba(6, 38, 42, 0.48);
+        --tile-hover: rgba(6, 38, 42, 0.68);
+        --rim: rgba(94, 230, 240, 0.9);
+        --rim-strong: #5ee6f0;
+        --shadow-card:
+          0 0 var(--glow-r) rgba(94, 230, 240, 0.5),
+          inset 0 0 var(--glow-r) rgba(94, 230, 240, 0.13);
+      }
+
+      :root[data-theme='light'] {
+        color-scheme: light;
+        --ax-turq: #0d7477;
+        --ax-turq-t: #09585b;
+        --ax-on-turq: #ffffff;
+        --ax-purp: #9d1b87;
+        --ax-purp-t: #7e146c;
+        --ax-soul: #2f54b8;
+        --ax-soul-t: #234196;
+        --ax-ok: #047857;
+        --ax-warn: #92400e;
+        --ax-bad: #b91c1c;
+        --ax-bad-t: #991b1b;
+
+        --page-bg: linear-gradient(180deg, #ebf5f4 0%, #e1f0ee 100%);
+        --glass: rgba(255, 255, 255, 0.94);
+        --glass-strong: #ffffff;
+        --glass-bar: rgba(255, 255, 255, 0.92);
+        --tile: rgba(13, 116, 119, 0.03);
+        --tile-alt: rgba(13, 116, 119, 0.055);
+        --tile-hover: rgba(13, 116, 119, 0.09);
+        --hair: rgba(13, 116, 119, 0.14);
+        --rim: rgba(13, 116, 119, 0.24);
+        --rim-strong: rgba(13, 116, 119, 0.58);
+        --shadow-card: 0 12px 28px rgba(6, 44, 48, 0.08);
+
+        --text: #062c30;
+        --text2: #1e494d;
+        --nt: #396266;
+        --modal-bg: #ffffff;
+        --backdrop: rgba(6, 44, 48, 0.42);
+      }
+    }
+
+    @layer base {
+      *, *::before, *::after { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        font-family: var(--font);
+        font-size: 15px;
+        line-height: 1.5;
+        font-variant-numeric: tabular-nums;
+        -webkit-font-smoothing: antialiased;
+        background: var(--page-bg);
+        background-attachment: fixed;
+        color: var(--text);
+        overflow-x: hidden;
+      }
+      a { color: inherit; }
+      button, input, select { font: inherit; color: inherit; }
+      [hidden] { display: none !important; }
+      :focus-visible { outline: 2px solid var(--ax-turq); outline-offset: 3px; }
+    }
+
+    @layer components {
+      .dashboard {
+        width: 100%;
+        max-width: 1460px;
+        margin: 0 auto;
+        min-height: 100dvh;
+        padding: clamp(0.9rem, 2.5vw, 1.6rem);
+        padding-bottom: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      /* Topline */
+      .topline {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        align-items: center;
+        gap: 0.9rem 1rem;
+      }
+
+      .brand-group { display: flex; flex-direction: column; gap: 0.4rem; min-width: 0; }
+      .brand {
+        display: inline-flex; align-items: center; gap: 0.7rem;
+        text-decoration: none; width: max-content; max-width: 100%;
+      }
+      .brand-mark {
+        width: 40px; height: 40px; flex-shrink: 0;
+        border-radius: 13px;
+        background: var(--glass-bar);
+        border: var(--stroke) solid var(--rim-strong);
+        box-shadow: 0 0 var(--glow-r) color-mix(in oklab, var(--ax-turq) 42%, transparent);
+        display: grid; place-items: center;
+      }
+      :root[data-theme='light'] .brand-mark { background: #0d7477; }
+      .brand-text { display: flex; flex-direction: column; line-height: 1.08; min-width: 0; }
+      .brand-name { font-size: 1.05rem; font-weight: 800; letter-spacing: 0.1em; }
+      .brand-sub {
+        font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em;
+        text-transform: uppercase; color: var(--nt); margin-top: 0.2rem;
+      }
+      :root[data-theme='axis-bright'] .brand {
+        padding: 0.28rem 0.65rem 0.28rem 0.32rem;
+        border-radius: 16px;
+        background: rgba(6, 38, 42, 0.56);
+        border: 1px solid rgba(94, 230, 240, 0.38);
+      }
+
+      .brand-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 0.45rem; }
+      .wave-pill {
+        display: inline-flex; align-items: center; gap: 0.4rem;
+        min-height: 30px; padding: 0.18rem 0.7rem; border-radius: var(--r-pill);
+        background: var(--glass-bar); border: 1px solid var(--hair);
+        font-size: 0.74rem; font-weight: 500; color: var(--text2);
+      }
+      .health-badge {
+        display: inline-flex; align-items: center; gap: 0.45rem;
+        min-height: 34px; padding: 0.2rem 0.75rem; border-radius: var(--r-pill);
+        background: var(--glass-bar); border: var(--stroke) solid var(--rim);
+        font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600;
+        color: var(--text); cursor: pointer;
+        transition: transform 0.22s var(--spring), border-color 0.18s;
+      }
+      .health-badge:hover { border-color: var(--ax-turq); }
+      .health-badge:active { transform: scale(0.97); }
+      .health-dot {
+        width: 8px; height: 8px; border-radius: 50%;
+        background: var(--ax-warn);
+        box-shadow: 0 0 0 3px color-mix(in oklab, var(--ax-warn) 25%, transparent);
+      }
+
+      /* Sort tabs */
+      .sort-tabs {
+        display: inline-flex; align-items: center; gap: 4px; padding: 4px;
+        border-radius: var(--r-card); background: var(--glass-bar);
+        border: var(--stroke) solid var(--rim-strong);
+        box-shadow: var(--shadow-card);
+        backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+        max-width: 100%; overflow-x: auto; scrollbar-width: none;
+      }
+      .sort-tabs::-webkit-scrollbar { display: none; }
+      .sort-tab {
+        flex: none; min-height: 40px; padding: 0 0.95rem;
+        border: 1px solid transparent; border-radius: var(--r-tile);
+        background: transparent; color: var(--text2);
+        font-size: 0.84rem; font-weight: 600; cursor: pointer; white-space: nowrap;
+        transition: transform 0.25s var(--spring), background 0.18s, color 0.18s;
+      }
+      .sort-tab:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); }
+      .sort-tab:active { transform: scale(0.97); }
+      .sort-tab[aria-selected='true'] {
+        background: var(--ax-turq); color: var(--ax-on-turq); border-color: var(--ax-turq);
+        box-shadow: 0 0 10px color-mix(in oklab, var(--ax-turq) 42%, transparent);
+      }
+
+      .top-controls { display: flex; justify-content: flex-end; align-items: center; gap: 0.55rem; }
+      .view-toggle { display: inline-flex; gap: 0.45rem; }
+      .view-toggle-btn {
+        display: inline-flex; align-items: center; gap: 0.42rem;
+        min-width: 44px; min-height: 44px; padding: 0 0.9rem;
+        border-radius: var(--r-pill); background: var(--glass-bar);
+        border: var(--stroke) solid var(--rim); color: var(--text2);
+        font-size: 0.82rem; font-weight: 600; cursor: pointer;
+        backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+        transition: transform 0.25s var(--spring), background 0.18s, color 0.18s, border-color 0.18s;
+      }
+      .view-toggle-btn:active { transform: scale(0.97); }
+      .view-toggle-btn[aria-pressed='true'] {
+        background: var(--ax-turq); border-color: var(--ax-turq); color: var(--ax-on-turq);
+      }
+      .ti {
+        width: 18px; height: 18px; fill: none; stroke: currentColor;
+        stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none;
+      }
+
+      /* Search */
+      .feed-search-wrap {
+        display: flex; align-items: center; gap: 0.7rem;
+        min-height: 48px; padding: 0.4rem 0.95rem;
+        border-radius: var(--r-tile); background: var(--glass);
+        border: var(--stroke) solid var(--rim); box-shadow: var(--shadow-card);
+        backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      }
+      .feed-search-wrap:focus-within {
+        border-color: var(--ax-turq);
+        box-shadow: 0 0 0 3px color-mix(in oklab, var(--ax-turq) 22%, transparent);
+      }
+      .feed-search-input {
+        flex: 1; min-width: 0; background: transparent; border: 0;
+        color: var(--text); font-size: 0.95rem; outline: none;
+      }
+      .feed-search-input::placeholder { color: var(--nt); opacity: 1; }
+      .feed-search-kbd {
+        font-family: var(--font-mono); font-size: 0.74rem; color: var(--nt);
+        border: 1px solid var(--hair); border-radius: 6px; padding: 0.08rem 0.45rem;
+      }
+      .feed-search-wrap:focus-within .feed-search-kbd { display: none; }
+      .btn-sm {
+        display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
+        min-height: 36px; padding: 0.25rem 0.75rem;
+        border-radius: var(--r-pill); border: 1px solid var(--hair);
+        background: var(--tile); color: var(--text2); font-size: 0.78rem; font-weight: 600;
+        cursor: pointer; transition: transform 0.2s var(--spring), border-color 0.15s, background 0.15s;
+      }
+      .btn-sm:hover { border-color: var(--ax-turq); color: var(--text); }
+      .btn-sm:active { transform: scale(0.97); }
+      .btn-sm.is-on {
+        background: var(--ax-turq); color: var(--ax-on-turq); border-color: var(--ax-turq);
+      }
+
+      /* Axis signature card: Вывод дня */
+      .axis-brief {
+        border-radius: var(--r-card);
+        padding: 1rem 1.15rem;
+        background: var(--glass);
+        border: var(--stroke) solid color-mix(in oklab, var(--ax-purp) 88%, transparent);
+        box-shadow:
+          0 0 var(--glow-r) color-mix(in oklab, var(--ax-purp) 44%, transparent),
+          inset 0 0 var(--glow-r) color-mix(in oklab, var(--ax-purp) 12%, transparent);
+        backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      }
+      .axis-brief-top {
+        display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+      }
+      .axis-brief-label {
+        display: inline-flex; align-items: center; gap: 0.5rem;
+        font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em;
+        text-transform: uppercase; color: var(--ax-purp-t);
+      }
+      .axis-out {
+        margin-top: 0.65rem;
+        padding: 0.85rem 1rem;
+        border-radius: var(--r-tile);
+        border: 1px solid color-mix(in oklab, var(--ax-purp) 48%, transparent);
+        background: color-mix(in oklab, var(--ax-purp) 10%, rgba(6, 38, 42, 0.34));
+      }
+      :root[data-theme='light'] .axis-out {
+        background: color-mix(in oklab, var(--ax-purp) 7%, #ffffff);
+      }
+      .axis-out p {
+        margin: 0; font-size: 1.04rem; font-weight: 700; line-height: 1.38; letter-spacing: -0.01em;
+      }
+      .axis-brief-actions {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; margin-top: 0.75rem;
+      }
+      .axis-brief-pill {
+        min-height: 36px; padding: 0.25rem 0.8rem; border-radius: var(--r-pill);
+        border: 1px solid color-mix(in oklab, var(--ax-purp) 52%, transparent);
+        background: var(--tile); color: var(--text); font-size: 0.8rem; font-weight: 600;
+        cursor: pointer; transition: transform 0.2s var(--spring), background 0.15s;
+      }
+      .axis-brief-pill:hover { background: color-mix(in oklab, var(--ax-purp) 20%, transparent); }
+      .axis-brief-pill[aria-pressed='true'] {
+        background: var(--ax-purp); color: #160319; border-color: var(--ax-purp);
+      }
+      :root[data-theme='light'] .axis-brief-pill[aria-pressed='true'] { color: #ffffff; }
+
+      /* Section headers */
+      .section-bar {
+        display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+      }
+      .section-pill {
+        display: inline-flex; align-items: center; gap: 0.45rem;
+        margin: 0;
+        padding: 0.26rem 0.8rem; border-radius: var(--r-pill);
+        background: var(--glass-bar); border: 1px solid var(--hair);
+        font-size: 0.78rem; font-weight: 700; letter-spacing: 0.09em;
+        text-transform: uppercase; color: var(--ax-turq-t);
+      }
+      :root[data-theme='light'] .section-pill { color: var(--ax-turq); }
+
+      /* Top Signals */
+      .highlights {
+        display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-auto-rows: 1fr; gap: 0.85rem; margin-top: 0.55rem;
+      }
+      .highlight-card {
+        position: relative; display: flex; flex-direction: column; gap: 0.45rem;
+        min-width: 0; padding: 0.95rem 1.05rem;
+        border-radius: var(--r-card); background: var(--glass);
+        border: var(--stroke) solid var(--rim); box-shadow: var(--shadow-card);
+        backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+        overflow: hidden;
+        transition: transform 0.22s var(--spring), border-color 0.18s;
+      }
+      .highlight-card:hover { transform: translateY(-2px); border-color: var(--ax-turq); }
+      .highlight-card[data-lane='global'] { border-color: color-mix(in oklab, var(--ax-soul) 68%, transparent); }
+      .highlight-card[data-lane='regulator'] { border-color: color-mix(in oklab, var(--ax-warn) 68%, transparent); }
+      .highlight-card.is-hot {
+        border-color: color-mix(in oklab, var(--ax-purp) 88%, transparent);
+        box-shadow:
+          0 0 var(--glow-r) color-mix(in oklab, var(--ax-purp) 45%, transparent),
+          inset 0 0 var(--glow-r) color-mix(in oklab, var(--ax-purp) 12%, transparent);
+      }
+      .highlight-card.is-hot::before {
+        content: ''; position: absolute; inset: 0 0 auto 0; height: 3px;
+        background: linear-gradient(90deg, var(--ax-purp), var(--ax-warn), transparent 85%);
+      }
+      .highlight-top { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+      .highlight-rank {
+        display: inline-flex; align-items: center; gap: 0.2rem;
+        padding: 0.16rem 0.56rem; border-radius: var(--r-pill);
+        background: var(--ax-turq); color: var(--ax-on-turq);
+        font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
+      }
+      .highlight-card.is-hot .highlight-rank {
+        background: color-mix(in oklab, var(--ax-warn) 22%, rgba(6, 38, 42, 0.85));
+        color: var(--ax-warn); border: 1px solid color-mix(in oklab, var(--ax-warn) 65%, transparent);
+      }
+      :root[data-theme='light'] .highlight-card.is-hot .highlight-rank {
+        background: rgba(217, 119, 6, 0.14); color: #92400e;
+      }
+      .trigger-chip {
+        padding: 0.14rem 0.5rem; border-radius: var(--r-pill);
+        background: var(--tile); border: 1px solid var(--hair);
+        font-size: 0.65rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+      }
+      .highlight-top .lane-badge { margin-left: auto; }
+      .highlight-title {
+        display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2;
+        -webkit-box-orient: vertical; overflow: hidden;
+        margin: 0.2rem 0; font-size: 0.98rem; font-weight: 700; line-height: 1.34;
+        text-decoration: none; overflow-wrap: anywhere;
+      }
+      .highlight-title:hover { text-decoration: underline; text-underline-offset: 2px; }
+      .card-footer {
+        display: flex; align-items: center; gap: 0.5rem; margin-top: auto; padding-top: 0.25rem; min-width: 0;
+      }
+
+      /* Stream badges */
+      .lane-badge {
+        display: inline-flex; align-items: center;
+        padding: 0.18rem 0.55rem; border-radius: var(--r-pill);
+        border: 1px solid var(--hair); font-size: 0.66rem; font-weight: 700;
+        letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap;
+      }
+      .lane--market_ua {
+        background: color-mix(in oklab, var(--ax-turq) 16%, rgba(6, 38, 42, 0.7));
+        border-color: color-mix(in oklab, var(--ax-turq) 58%, transparent);
+        color: var(--ax-turq-t);
+      }
+      .lane--global {
+        background: color-mix(in oklab, var(--ax-soul) 18%, rgba(6, 38, 42, 0.7));
+        border-color: color-mix(in oklab, var(--ax-soul) 58%, transparent);
+        color: var(--ax-soul-t);
+      }
+      .lane--regulator {
+        background: color-mix(in oklab, var(--ax-warn) 16%, rgba(6, 38, 42, 0.7));
+        border-color: color-mix(in oklab, var(--ax-warn) 56%, transparent);
+        color: #fff0a8;
+      }
+      .lane--competitor {
+        background: color-mix(in oklab, var(--ax-purp) 18%, rgba(6, 38, 42, 0.7));
+        border-color: color-mix(in oklab, var(--ax-purp) 58%, transparent);
+        color: var(--ax-purp-t);
+      }
+      :root[data-theme='light'] .lane--market_ua { background: rgba(13, 116, 119, 0.1); color: #09585b; }
+      :root[data-theme='light'] .lane--global { background: rgba(47, 84, 184, 0.1); color: #234196; }
+      :root[data-theme='light'] .lane--regulator { background: rgba(217, 119, 6, 0.12); color: #92400e; }
+      :root[data-theme='light'] .lane--competitor { background: rgba(157, 27, 135, 0.1); color: #7e146c; }
+
+      /* Columns & List Feed */
+      .merged-feed { display: flex; justify-content: center; }
+      .column {
+        display: flex; flex-direction: column; min-width: 0;
+        border-radius: var(--r-card); background: var(--glass);
+        border: var(--stroke) solid var(--rim); box-shadow: var(--shadow-card);
+        backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      }
+      .feed-column { width: 100%; max-width: 100%; }
+      .column-header {
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+        gap: 0.6rem; padding: 1rem 1.15rem 0.9rem;
+        border-bottom: 1px solid var(--hair);
+      }
+      .column-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.55rem; }
+      .column-title {
+        margin: 0; font-size: 0.96rem; font-weight: 700; letter-spacing: 0.08em;
+        text-transform: uppercase; color: var(--ax-turq-t);
+      }
+      :root[data-theme='light'] .column-title { color: var(--ax-turq); }
+      .column-tag { font-size: 0.8rem; color: var(--nt); font-weight: 600; }
+      .column-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; margin-left: auto; }
+      .filter-toggle {
+        display: inline-flex; align-items: center; gap: 0.4rem;
+        min-height: 44px; padding: 0 0.9rem; border-radius: var(--r-btn);
+        border: var(--stroke) solid var(--rim); background: var(--tile);
+        font-size: 0.82rem; font-weight: 600; cursor: pointer;
+      }
+      .filter-toggle[aria-expanded='true'] {
+        background: var(--ax-turq); color: var(--ax-on-turq); border-color: var(--ax-turq);
+      }
+      .filter-count {
+        min-width: 20px; height: 20px; padding: 0 5px; border-radius: var(--r-pill);
+        background: var(--ax-on-turq); color: var(--ax-turq);
+        font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
+        display: inline-flex; align-items: center; justify-content: center;
+      }
+      .filter-toggle[aria-expanded='false'] .filter-count {
+        background: var(--ax-turq); color: var(--ax-on-turq);
+      }
+
+      /* Filters panel */
+      .feed-filters {
+        margin: 0.8rem 1rem 0; padding: 0.85rem 1rem;
+        border-radius: var(--r-tile); background: var(--glass-strong);
+        border: var(--stroke) solid var(--rim);
+      }
+      .feed-filter-header {
+        display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+        margin-bottom: 0.65rem;
+      }
+      .feed-filter-title { margin: 0; font-size: 0.9rem; font-weight: 700; }
+      .feed-filter-groups { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+      .feed-filter-trigger {
+        display: inline-flex; align-items: center; gap: 0.45rem;
+        min-height: 44px; padding: 0 0.8rem; border-radius: var(--r-btn);
+        border: 1px solid var(--hair); background: var(--tile);
+        font-size: 0.84rem; font-weight: 600; cursor: pointer;
+      }
+      .feed-filter-trigger[aria-expanded='true'],
+      .feed-filter-trigger.has-selection {
+        border-color: var(--ax-turq); background: color-mix(in oklab, var(--ax-turq) 16%, transparent);
+      }
+      .feed-filter-options-wrap {
+        margin-top: 0.7rem; padding: 0.65rem;
+        border-radius: var(--r-btn); border: 1px solid var(--hair); background: var(--tile);
+      }
+      .feed-filter-options {
+        display: flex; flex-direction: column; gap: 0.35rem;
+        max-height: 24rem; overflow-y: auto; overscroll-behavior: contain;
+      }
+      .feed-filter-option {
+        display: flex; align-items: center; flex-wrap: wrap; gap: 0.55rem;
+        min-height: 44px; padding: 0.25rem 0.5rem; border-radius: 10px;
+      }
+      .feed-filter-option:hover { background: var(--tile-hover); }
+      .feed-filter-option-name { flex: 1; min-width: 140px; font-size: 0.85rem; font-weight: 500; }
+      .feed-filter-option-count {
+        font-family: var(--font-mono); font-size: 0.75rem; color: var(--nt);
+      }
+      .feed-filter-choice {
+        display: inline-flex; border: 1px solid var(--hair); border-radius: 8px; overflow: hidden;
+      }
+      .feed-filter-choice button {
+        min-height: 36px; padding: 0 0.65rem; border: 0; background: transparent;
+        font-size: 0.76rem; font-weight: 600; color: var(--nt); cursor: pointer;
+      }
+      .feed-filter-choice button + button { border-left: 1px solid var(--hair); }
+      .feed-filter-choice [data-mode='include'][aria-pressed='true'] {
+        background: var(--ax-turq); color: var(--ax-on-turq);
+      }
+      .feed-filter-choice [data-mode='exclude'][aria-pressed='true'] {
+        background: color-mix(in oklab, var(--ax-bad) 24%, transparent); color: var(--ax-bad-t);
+      }
+      :root[data-theme='light'] .feed-filter-choice [data-mode='exclude'][aria-pressed='true'] {
+        color: #991b1b;
+      }
+      .feed-filter-flags {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-top: 0.65rem;
+      }
+      .feed-filter-flags label {
+        display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px;
+        font-size: 0.84rem; color: var(--text2); cursor: pointer;
+      }
+      .feed-filter-flags input { width: 18px; height: 18px; accent-color: var(--ax-turq); }
+      .feed-filter-status { margin-left: auto; font-size: 0.78rem; color: var(--nt); }
+      .filter-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.7rem 1rem 0; }
+      .chip-active {
+        display: inline-flex; align-items: center; gap: 0.4rem;
+        min-height: 36px; padding: 0.2rem 0.7rem; border-radius: var(--r-pill);
+        border: 1px solid var(--ax-turq); background: color-mix(in oklab, var(--ax-turq) 16%, transparent);
+        font-size: 0.78rem; font-weight: 600; cursor: pointer;
+      }
+      .chip-active.exclude {
+        border-color: var(--ax-bad); background: color-mix(in oklab, var(--ax-bad) 16%, transparent);
+      }
+
+      /* Feed cards */
+      .column-body { display: flex; flex-direction: column; gap: 0.55rem; padding: 0.85rem; }
+      .feed-item {
+        display: flex; gap: 0.85rem; padding: 1rem;
+        border-radius: var(--r-tile); background: var(--tile);
+        border: 1px solid var(--hair);
+        transition: background 0.18s, border-color 0.18s;
+      }
+      .feed-item:nth-child(even) { background: var(--tile-alt); }
+      .feed-item:hover { background: var(--tile-hover); border-color: var(--rim); }
+      .rank-chip {
+        flex-shrink: 0; min-width: 36px; height: 36px; padding: 0 0.45rem;
+        border-radius: var(--r-pill); background: var(--ax-turq); color: var(--ax-on-turq);
+        font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700;
+        display: inline-flex; align-items: center; justify-content: center;
+      }
+      .feed-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.42rem; }
+      .feed-title { margin: 0; font-size: 1.04rem; font-weight: 700; line-height: 1.35; }
+      .feed-title-link {
+        display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3;
+        -webkit-box-orient: vertical; overflow: hidden;
+        text-decoration: none; overflow-wrap: anywhere;
+      }
+      .feed-title-link.is-expanded { display: block; -webkit-line-clamp: unset; line-clamp: unset; }
+      .feed-title-link:hover { text-decoration: underline; text-underline-offset: 2px; }
+      .expand-title-btn {
+        align-self: flex-start; border: 0; background: none; padding: 0.1rem 0;
+        font-size: 0.76rem; font-weight: 600; color: var(--ax-turq-t); cursor: pointer;
+      }
+      :root[data-theme='light'] .expand-title-btn { color: var(--ax-turq); }
+      .feed-original { margin: 0; font-size: 0.81rem; color: var(--nt); font-style: italic; overflow-wrap: anywhere; }
+      .feed-tldr {
+        margin: 0; font-size: 0.89rem; line-height: 1.52; color: var(--text2);
+        display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2;
+        -webkit-box-orient: vertical; overflow: hidden;
+      }
+      .ai-mark {
+        display: inline-block; margin-right: 0.4rem; padding: 0.05rem 0.42rem;
+        border-radius: 6px; font-family: var(--font-mono); font-size: 0.65rem; font-weight: 700;
+        background: color-mix(in oklab, var(--ax-purp) 22%, rgba(6, 38, 42, 0.8));
+        color: var(--ax-purp-t); border: 1px solid color-mix(in oklab, var(--ax-purp) 52%, transparent);
+      }
+      :root[data-theme='light'] .ai-mark {
+        background: rgba(157, 27, 135, 0.1); color: #7e146c;
+      }
+      .feed-domain {
+        display: inline-flex; align-items: center; gap: 0.35rem;
+        font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em;
+        color: var(--nt); text-transform: uppercase;
+      }
+      .domain-dot {
+        width: 14px; height: 14px; border-radius: 4px;
+        background: color-mix(in oklab, var(--ax-turq) 24%, transparent);
+        color: var(--ax-turq-t); font-size: 0.62rem; font-weight: 800;
+        display: inline-grid; place-items: center; flex: none;
+      }
+      :root[data-theme='light'] .domain-dot { color: var(--ax-turq); }
+      .feed-footer {
+        display: flex; align-items: flex-end; justify-content: space-between;
+        gap: 0.5rem 0.75rem; margin-top: 0.15rem;
+      }
+      .feed-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.55rem; min-width: 0; }
+      .signal-pill {
+        font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; white-space: nowrap;
+      }
+      .signal-pill[data-tier='hot'] { color: var(--ax-warn); }
+      .signal-pill[data-tier='high'] { color: var(--ax-turq-t); }
+      .signal-pill[data-tier='mid'] { color: var(--text2); }
+      .signal-pill[data-tier='low'] { color: var(--nt); }
+      :root[data-theme='light'] .signal-pill[data-tier='high'] { color: var(--ax-turq); }
+      .reason-chip {
+        padding: 0.12rem 0.52rem; border-radius: var(--r-pill);
+        background: rgba(255, 255, 255, 0.06); border: 1px solid var(--hair);
+        font-size: 0.74rem; color: var(--text2); white-space: nowrap;
+      }
+      .feed-age { font-size: 0.76rem; color: var(--nt); white-space: nowrap; }
+
+      .feed-actions { display: flex; align-items: center; gap: 0.25rem; flex-shrink: 0; }
+      .icon-btn {
+        width: 44px; height: 44px; border-radius: 50%;
+        border: 1px solid transparent; background: transparent; color: var(--text2);
+        display: inline-grid; place-items: center; cursor: pointer;
+        transition: transform 0.2s var(--spring), background 0.15s, border-color 0.15s, color 0.15s;
+      }
+      .icon-btn:hover { background: var(--tile); border-color: var(--rim); color: var(--text); }
+      .icon-btn:active { transform: scale(0.94); }
+      .icon-btn.is-active { color: #ff6b8b; }
+      .icon-btn.is-active svg { fill: currentColor; }
+
+      /* Native <details> inline sources */
+      .sources-details { margin-top: 0.25rem; }
+      .sources-summary {
+        list-style: none; display: inline-flex; align-items: center; gap: 0.35rem;
+        min-height: 36px; padding: 0.15rem 0.65rem; border-radius: var(--r-pill);
+        border: 1px solid var(--rim); background: var(--tile);
+        color: var(--ax-turq-t); font-size: 0.78rem; font-weight: 600; cursor: pointer;
+      }
+      :root[data-theme='light'] .sources-summary { color: var(--ax-turq); }
+      .sources-summary::-webkit-details-marker { display: none; }
+      .sources-summary::before {
+        content: '▸'; font-size: 0.72rem; transition: transform 0.2s var(--ease);
+      }
+      .sources-details[open] > .sources-summary::before { transform: rotate(90deg); }
+      .sources-panel {
+        margin-top: 0.45rem; padding: 0.65rem 0.8rem;
+        border-radius: var(--r-tile); background: var(--glass-strong);
+        border: 1px solid var(--rim);
+      }
+      .sources-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.38rem; }
+      .source-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.6rem; font-size: 0.82rem; }
+      .source-name { font-weight: 600; text-decoration: none; }
+      .source-name:hover { text-decoration: underline; }
+      .source-meta { font-size: 0.74rem; color: var(--nt); }
+      .sources-extra { margin: 0.45rem 0 0; font-size: 0.76rem; color: var(--text2); }
+
+      /* Kanban */
+      .kanban { display: flex; flex-direction: column; gap: 0.75rem; }
+      .kanban-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+      .kanban-columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.95rem; align-items: start; }
+      .kanban-column { max-height: calc(100dvh - 10rem); min-height: 16rem; }
+      .kanban-column .column-body { overflow-y: auto; overscroll-behavior: contain; }
+      .kanban-column[data-lane='regulator'] { border-color: color-mix(in oklab, var(--ax-warn) 64%, transparent); }
+      .kanban-column[data-lane='market_ua'] { border-color: color-mix(in oklab, var(--ax-turq) 68%, transparent); }
+      .kanban-column[data-lane='global'] { border-color: color-mix(in oklab, var(--ax-soul) 68%, transparent); }
+      .kanban-column[data-lane='competitor'] { border-color: color-mix(in oklab, var(--ax-purp) 68%, transparent); }
+      .lane-select {
+        background: transparent; border: 1px solid var(--hair); border-radius: 10px;
+        padding: 0.25rem 0.55rem; font-size: 0.85rem; font-weight: 700;
+        text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer;
+      }
+      .lane-select option { background: #082b2e; color: #ffffff; }
+      :root[data-theme='light'] .lane-select option { background: #ffffff; color: #062c30; }
+      .feed-item--compact { padding: 0.82rem; gap: 0.65rem; }
+      .feed-item--compact .rank-chip { min-width: 30px; height: 30px; font-size: 0.7rem; }
+      .feed-item--compact .feed-title { font-size: 0.94rem; }
+
+      /* Empty state & Undo toast */
+      .empty-state {
+        padding: 2.2rem 1rem; text-align: center; color: var(--nt);
+      }
+      .toast {
+        position: fixed; bottom: 1.25rem; left: 50%; transform: translateX(-50%);
+        z-index: 40; display: flex; align-items: center; gap: 0.75rem;
+        padding: 0.65rem 1rem; border-radius: var(--r-pill);
+        background: var(--glass-strong); border: var(--stroke) solid var(--ax-turq);
+        box-shadow: var(--shadow-card); font-size: 0.84rem;
+      }
+
+      /* Footer */
+      .site-footer {
+        margin-top: auto;
+        display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem 1rem;
+        padding: 0.8rem 1rem; border-radius: var(--r-card);
+        background: var(--glass-bar); border: var(--stroke) solid var(--rim);
+        font-size: 0.74rem; color: var(--text2); letter-spacing: 0.06em; text-transform: uppercase;
+        backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      }
+      .footer-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; }
+      .theme-switch {
+        display: inline-flex; padding: 3px; border-radius: var(--r-pill);
+        border: 1px solid var(--rim); background: var(--tile);
+      }
+      .theme-switch button {
+        min-height: 36px; padding: 0 0.8rem; border: 0; border-radius: var(--r-pill);
+        background: transparent; color: var(--text2); font-size: 0.72rem; font-weight: 700;
+        letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer;
+      }
+      .theme-switch button[aria-pressed='true'] {
+        background: var(--ax-turq); color: var(--ax-on-turq);
+      }
+      .footer-pill {
+        display: inline-flex; align-items: center; gap: 0.35rem;
+        min-height: 38px; padding: 0 0.85rem; border-radius: var(--r-pill);
+        border: 1px solid var(--rim); background: var(--tile);
+        text-decoration: none; font-size: 0.72rem; font-weight: 700;
+      }
+      .footer-pill:hover { border-color: var(--ax-turq); }
+
+      /* Native <dialog> Sources Modal */
+      dialog.health-dialog {
+        width: min(700px, calc(100vw - 1.5rem));
+        max-height: min(82dvh, 760px);
+        padding: 0; border-radius: var(--r-card);
+        border: var(--stroke) solid var(--rim-strong);
+        background: var(--modal-bg); color: var(--text);
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+        overflow: hidden;
+      }
+      dialog.health-dialog[open] { display: flex; flex-direction: column; }
+      dialog:modal { overscroll-behavior: contain; }
+      dialog::backdrop {
+        background: var(--backdrop); backdrop-filter: blur(4px);
+        overflow: hidden; overscroll-behavior: contain;
+      }
+      .dialog-head {
+        display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;
+        padding: 1.05rem 1.25rem 0.9rem; border-bottom: 1px solid var(--hair);
+      }
+      .dialog-head h1 { margin: 0; font-size: 1.05rem; letter-spacing: 0.08em; text-transform: uppercase; }
+      .dialog-sub { margin: 0.25rem 0 0; font-size: 0.84rem; color: var(--nt); }
+      .dialog-close {
+        width: 44px; height: 44px; flex: none; border-radius: 50%;
+        border: 1px solid var(--rim); background: var(--tile);
+        font-size: 1.25rem; cursor: pointer; display: grid; place-items: center;
+      }
+      .dialog-body { padding: 0.65rem 1.25rem 1.25rem; overflow-y: auto; overscroll-behavior: contain; }
+      .health-lane-title {
+        display: flex; align-items: center; gap: 0.55rem;
+        margin: 0.85rem 0 0.45rem; font-size: 0.78rem; font-weight: 700;
+        color: var(--text2); text-transform: uppercase; letter-spacing: 0.06em;
+      }
+      .health-list {
+        list-style: none; margin: 0; padding: 0;
+        border: 1px solid var(--hair); border-radius: var(--r-tile); overflow: hidden;
+      }
+      .health-row {
+        display: grid; grid-template-columns: 7.4rem minmax(0, 1fr); gap: 0.2rem 0.75rem;
+        align-items: center; padding: 0.6rem 0.8rem; background: var(--tile);
+      }
+      .health-row:nth-child(even) { background: var(--tile-alt); }
+      .health-row + .health-row { border-top: 1px solid var(--hair); }
+      .health-status {
+        grid-row: span 2; justify-self: start;
+        display: inline-flex; align-items: center; gap: 0.3rem;
+        padding: 0.16rem 0.55rem; border-radius: var(--r-pill);
+        font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+        background: color-mix(in oklab, var(--ax-ok) 18%, transparent); color: var(--ax-ok);
+      }
+      .health-status[data-status='stale'] {
+        background: color-mix(in oklab, var(--ax-warn) 18%, transparent); color: var(--ax-warn);
+      }
+      .health-status[data-status='blocked'],
+      .health-status[data-status='error'] {
+        background: color-mix(in oklab, var(--ax-bad) 20%, transparent); color: var(--ax-bad-t);
+      }
+      :root[data-theme='light'] .health-status[data-status='blocked'] { color: #991b1b; }
+      .health-name { font-weight: 600; font-size: 0.86rem; }
+      .health-id { margin-left: 0.45rem; font-family: var(--font-mono); font-size: 0.72rem; color: var(--nt); }
+      .health-meta { grid-column: 2; font-size: 0.76rem; color: var(--nt); }
+      .health-error { grid-column: 2; font-family: var(--font-mono); font-size: 0.74rem; color: var(--ax-bad-t); }
+      :root[data-theme='light'] .health-error { color: #991b1b; }
+    }
+
+    @layer utilities {
+      @media (max-width: 1100px) {
+        .topline { grid-template-columns: minmax(0, 1fr) auto; }
+        .sort-tabs { grid-column: 1 / -1; grid-row: 2; justify-self: start; }
+        .highlights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .kanban-columns { grid-template-columns: 1fr; }
+        .kanban-column { max-height: none; }
+      }
+      @media (max-width: 640px) {
+        .dashboard { padding: 0.8rem 0.72rem 1.2rem; gap: 0.85rem; }
+        .sort-tabs { width: 100%; justify-content: space-between; gap: 2px; }
+        .sort-tab { flex: 1 1 auto; padding: 0 0.5rem; font-size: 0.76rem; text-align: center; }
+        .view-toggle-btn .view-label { display: none; }
+        .view-toggle-btn { padding: 0; justify-content: center; }
+        .feed-search-input { font-size: 0.86rem; }
+        .feed-search-kbd { display: none; }
+        .highlights {
+          display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+          gap: 0.65rem; padding-bottom: 0.25rem; scrollbar-width: none;
+        }
+        .highlights::-webkit-scrollbar { display: none; }
+        .highlight-card { flex: 0 0 84%; scroll-snap-align: start; }
+        .column-body { padding: 0.55rem; }
+        .feed-item { padding: 0.82rem 0.72rem; gap: 0.65rem; }
+        .rank-chip { min-width: 30px; height: 30px; font-size: 0.7rem; }
+        .health-row { grid-template-columns: 1fr; }
+        .health-status { grid-row: auto; }
+        .health-meta, .health-error { grid-column: 1; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation: none !important; transition: none !important; }
+      }
+      @media (forced-colors: active) {
+        .highlight-card, .column, .feed-item, .axis-brief, .sort-tabs, .site-footer, dialog.health-dialog {
+          border: 1px solid CanvasText; box-shadow: none;
+        }
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="dashboard" id="top">
+    <header class="topline">
+      <div class="brand-group">
+        <a href="#top" class="brand" aria-label="Pharma Trends — в начало">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 28 28">
+              <circle cx="14" cy="4" r="1.7" fill="#5EE6F0"/>
+              <circle cx="14" cy="9" r="1.7" fill="#FFFFFF"/>
+              <circle cx="14" cy="14" r="1.9" fill="#FFFFFF"/>
+              <circle cx="14" cy="19" r="1.7" fill="#FFFFFF"/>
+              <circle cx="14" cy="24" r="1.7" fill="#5EE6F0"/>
+              <circle cx="4" cy="14" r="1.7" fill="#5EE6F0"/>
+              <circle cx="9" cy="14" r="1.7" fill="#FFFFFF"/>
+              <circle cx="19" cy="14" r="1.7" fill="#FFFFFF"/>
+              <circle cx="24" cy="14" r="1.7" fill="#5EE6F0"/>
+              <path d="M5 22l6-4.5 4.5 2.5 7.5-7" fill="none" stroke="#F062FF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="23" cy="13" r="2.2" fill="#FFE066"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">PHARMA TRENDS</span>
+            <span class="brand-sub">UA · AstraPharm · Axis</span>
+          </span>
+        </a>
+        <div class="brand-meta">
+          <span class="wave-pill" id="last-updated">Обновлено 16 мин назад</span>
+          <button type="button" class="health-badge" id="health-badge" command="show-modal" commandfor="health-dialog">
+            <span class="health-dot" aria-hidden="true"></span>
+            <span id="health-summary">23/25 источников</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="sort-tabs" id="sort-tabs" role="tablist" aria-label="Сортировка ленты">
+        <button type="button" class="sort-tab" role="tab" data-sort="trending" aria-selected="true">В тренде</button>
+        <button type="button" class="sort-tab" role="tab" data-sort="day" aria-selected="false">За день</button>
+        <button type="button" class="sort-tab" role="tab" data-sort="week" aria-selected="false">За неделю</button>
+        <button type="button" class="sort-tab" role="tab" data-sort="month" aria-selected="false">За месяц</button>
+      </nav>
+
+      <div class="top-controls">
+        <div class="view-toggle" role="group" aria-label="Режим ленты">
+          <button type="button" class="view-toggle-btn" data-view="kanban" aria-pressed="false" title="Канбан">
+            <svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="4" height="16" rx="1"/><rect x="10" y="4" width="4" height="10" rx="1"/><rect x="16" y="4" width="4" height="13" rx="1"/></svg>
+            <span class="view-label">Канбан</span>
+          </button>
+          <button type="button" class="view-toggle-btn" data-view="list" aria-pressed="true" title="Список">
+            <svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M5 6v.01M5 12v.01M5 18v.01"/></svg>
+            <span class="view-label">Список</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <section class="feed-search" aria-label="Поиск">
+      <div class="feed-search-wrap">
+        <svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search-input" class="feed-search-input" type="search" placeholder="Поиск: МНН, компании, источники…" autocomplete="off">
+        <kbd class="feed-search-kbd" aria-hidden="true">/</kbd>
+        <button type="button" class="btn-sm" id="search-clear" hidden>Очистить</button>
+      </div>
+    </section>
+
+    <section class="axis-brief" aria-labelledby="axis-brief-title">
+      <div class="axis-brief-top">
+        <span class="axis-brief-label" id="axis-brief-title">
+          <svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>
+          Вывод дня · AI-синтез
+        </span>
+        <button type="button" class="btn-sm" id="brief-toggle" aria-expanded="true" aria-controls="axis-brief-body">Свернуть</button>
+      </div>
+      <div id="axis-brief-body">
+        <div class="axis-out">
+          <p>МОЗ вынесло на обсуждение новый механизм оплаты аптекам за отпуск препаратов по реимбурсации, а ДЕЦ обновил требования к инструкциям по месалазину. На глобальном рынке — отзыв Tavneos и новое одобрение перорального GLP-1 Lilly от FDA, а также переговоры AstraZeneca по покупке Rhythm за $10 млрд.</p>
+        </div>
+        <div class="axis-brief-actions" role="group" aria-label="Быстрые фильтры по выводу дня">
+          <button type="button" class="axis-brief-pill" data-quick="reimb" aria-pressed="false">Реимбурсация</button>
+          <button type="button" class="axis-brief-pill" data-quick="fda" aria-pressed="false">FDA / EMA</button>
+          <button type="button" class="axis-brief-pill" data-quick="reg_ua" aria-pressed="false">Регуляторика UA</button>
+          <button type="button" class="btn-sm" id="quick-reset" hidden>Сбросить фокус</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="highlight-strip" aria-labelledby="highlights-heading">
+      <div class="section-bar">
+        <h2 class="section-pill" id="highlights-heading">Главные сигналы</h2>
+        <button type="button" class="btn-sm" id="highlights-toggle" aria-expanded="true" aria-controls="top-highlights">Свернуть</button>
+      </div>
+      <div class="highlights" id="top-highlights"></div>
+    </section>
+
+    <section class="merged-feed" id="list-view" aria-labelledby="list-title">
+      <div class="column feed-column">
+        <div class="column-header">
+          <div class="column-heading">
+            <h2 class="column-title" id="list-title">Все сюжеты</h2>
+            <span class="column-tag" id="list-count">25 сюжетов</span>
+          </div>
+          <div class="column-actions">
+            <button type="button" class="btn-sm" id="saved-only-btn" aria-pressed="false"><span>Сохранённые (<span id="saved-count">0</span>)</span></button>
+            <button type="button" class="filter-toggle" id="filter-toggle" aria-expanded="false" aria-controls="feed-filters">
+              <svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h4m4 0h8M4 12h10m4 0h2M4 18h2m4 0h10"/><circle cx="10" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg>
+              <span>Фильтры</span>
+              <span class="filter-count" id="filter-badge" hidden>0</span>
+            </button>
+          </div>
+        </div>
+        <div id="list-filter-mount"></div>
+        <div class="column-body" id="list-body"></div>
+      </div>
+    </section>
+
+    <section class="kanban" id="kanban-view" hidden aria-label="Канбан по потокам">
+      <div class="kanban-toolbar">
+        <span class="section-pill" id="kanban-count">25 сюжетов</span>
+        <button type="button" class="filter-toggle" id="kanban-filter-toggle" aria-expanded="false" aria-controls="feed-filters">
+          <svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h4m4 0h8M4 12h10m4 0h2M4 18h2m4 0h10"/><circle cx="10" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg>
+          <span>Фильтры</span>
+        </button>
+      </div>
+      <div id="kanban-filter-mount"></div>
+      <div class="kanban-columns" id="kanban-columns"></div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-actions">
+        <div class="theme-switch" id="theme-switch" role="group" aria-label="Тема оформления">
+          <button type="button" data-theme-choice="axis-deep" aria-pressed="true">Axis Deep</button>
+          <button type="button" data-theme-choice="axis-bright" aria-pressed="false">Axis Bright</button>
+          <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+        </div>
+        <a class="footer-pill" href="https://thorough-which-veterans-reef.trycloudflare.com/api/rss?sort=trending" target="_blank" rel="noopener noreferrer">RSS</a>
+        <a class="footer-pill" href="https://thorough-which-veterans-reef.trycloudflare.com/api/feed?sort=trending" target="_blank" rel="noopener noreferrer">API JSON</a>
+      </div>
+      <span>PHARMA TRENDS UA · ASTRAPHARM · AXIS EDITION (25 СЮЖЕТОВ С САЙТА)</span>
+    </footer>
+  </main>
+
+  <div class="toast" id="undo-toast" hidden>
+    <span>Сюжет скрыт</span>
+    <button type="button" class="btn-sm" id="undo-hide-btn">Вернуть</button>
+  </div>
+
+  <dialog class="health-dialog" id="health-dialog" closedby="any" aria-labelledby="health-dialog-title">
+    <div class="dialog-head">
+      <div>
+        <h1 id="health-dialog-title">Источники мониторинга</h1>
+        <p class="dialog-sub" id="health-dialog-sub"></p>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="dialog-close" aria-label="Закрыть">×</button>
+      </form>
+    </div>
+    <div class="dialog-body" id="health-dialog-body"></div>
+  </dialog>
+
+  <script id="feed-data" type="application/json">{"meta": {"count": 100, "generated_at": "2026-12-15T00:42:15Z", "sort": "trending", "version": 1}, "sourceHealth": [{"error": null, "items_24h": 0, "lane": "regulator", "last_success_at": "2026-12-15T00:42:15Z", "name": "Держлікслужба", "source_id": "dls_announcements", "status": "ok"}, {"error": null, "items_24h": 0, "lane": "regulator", "last_success_at": "2026-12-15T00:42:15Z", "name": "Держлікслужба — новини", "source_id": "dls_news", "status": "ok"}, {"error": null, "items_24h": 4, "lane": "regulator", "last_success_at": "2026-12-15T00:42:15Z", "name": "ДЕЦ МОЗ", "source_id": "dec_latest", "status": "ok"}, {"error": "no new items for 27 days", "items_24h": 0, "lane": "regulator", "last_success_at": "2026-12-15T00:42:15Z", "name": "Накази МОЗ (zakon.rada.gov.ua)", "source_id": "rada_moz_publisher", "status": "stale"}, {"error": null, "items_24h": 0, "lane": "regulator", "last_success_at": "2026-12-15T00:42:15Z", "name": "Комітет ВР з питань здоров’я нації", "source_id": "komzdrav_rss", "status": "ok"}, {"error": null, "items_24h": 1, "lane": "regulator", "last_success_at": "2026-12-15T00:42:15Z", "name": "НСЗУ (Telegram)", "source_id": "nszu_tg", "status": "ok"}, {"error": null, "items_24h": 0, "lane": "regulator", "last_success_at": "2026-12-15T00:42:15Z", "name": "МОЗ України (Telegram)", "source_id": "moz_tg", "status": "ok"}, {"error": null, "items_24h": 3, "lane": "market_ua", "last_success_at": "2026-12-15T00:42:15Z", "name": "Щотижневик АПТЕКА", "source_id": "apteka_rss", "status": "ok"}, {"error": null, "items_24h": 6, "lane": "market_ua", "last_success_at": "2026-12-15T00:42:15Z", "name": "The Pharma Media", "source_id": "thepharma_news", "status": "ok"}, {"error": null, "items_24h": 1, "lane": "market_ua", "last_success_at": "2026-12-15T00:42:15Z", "name": "Інтерфакс-Україна", "source_id": "interfax_pharmacy_rss", "status": "ok"}, {"error": null, "items_24h": 4, "lane": "market_ua", "last_success_at": "2026-12-15T00:42:15Z", "name": "Фармацевт Практик", "source_id": "fp_regulatory_rss", "status": "ok"}, {"error": null, "items_24h": 1, "lane": "market_ua", "last_success_at": "2026-12-15T00:42:15Z", "name": "Аптечна професійна асоціація України", "source_id": "apau_rss", "status": "ok"}, {"error": null, "items_24h": 5, "lane": "market_ua", "last_success_at": "2026-12-15T00:42:15Z", "name": "Щотижневик АПТЕКА (Telegram)", "source_id": "apteca_tg", "status": "ok"}, {"error": null, "items_24h": 3, "lane": "market_ua", "last_success_at": "2026-12-15T00:42:15Z", "name": "The Pharma Media (Telegram)", "source_id": "thepharmamedia_tg", "status": "ok"}, {"error": null, "items_24h": 0, "lane": "global", "last_success_at": "2026-12-15T00:42:15Z", "name": "FDA Press Releases", "source_id": "fda_press", "status": "ok"}, {"error": null, "items_24h": 0, "lane": "global", "last_success_at": "2026-12-15T00:42:15Z", "name": "FDA Drugs", "source_id": "fda_drugs", "status": "ok"}, {"error": null, "items_24h": 1, "lane": "global", "last_success_at": "2026-12-15T00:42:15Z", "name": "FDA MedWatch", "source_id": "fda_medwatch", "status": "ok"}, {"error": null, "items_24h": 1, "lane": "global", "last_success_at": "2026-12-15T00:42:15Z", "name": "EMA", "source_id": "ema_news", "status": "ok"}, {"error": null, "items_24h": 0, "lane": "global", "last_success_at": "2026-12-15T00:42:15Z", "name": "MHRA Drug Safety Update", "source_id": "mhra_dsu", "status": "ok"}, {"error": null, "items_24h": 8, "lane": "global", "last_success_at": "2026-12-15T00:42:15Z", "name": "STAT News", "source_id": "statnews_pharma", "status": "ok"}, {"error": null, "items_24h": 9, "lane": "global", "last_success_at": "2026-12-15T00:42:15Z", "name": "Pharmaceutical Executive", "source_id": "pharmexec", "status": "ok"}, {"error": "HTTP 403", "items_24h": 0, "lane": "global", "last_success_at": null, "name": "Pharmaceutical Technology", "source_id": "pharm_tech", "status": "blocked"}, {"error": null, "items_24h": 7, "lane": "global", "last_success_at": "2026-12-15T00:42:15Z", "name": "NutraIngredients", "source_id": "nutraingredients", "status": "ok"}, {"error": null, "items_24h": 0, "lane": "competitor", "last_success_at": "2026-12-15T00:42:15Z", "name": "Дарниця", "source_id": "darnytsia_news", "status": "ok"}, {"error": null, "items_24h": 0, "lane": "competitor", "last_success_at": "2026-12-15T00:42:15Z", "name": "Фармак", "source_id": "farmak_news", "status": "ok"}], "items": [{"audiences": ["management", "commercial", "ra"], "categories": ["pricing"], "domain": "apteka.ua", "entities": {"companies": ["МОЗ України", "Кабінет Міністрів України"], "doc_number": null, "inn": []}, "first_seen_at": "2026-12-15T00:41:25Z", "format": "news", "hot": true, "lane": "market_ua", "lang": "uk", "primary_url": "https://www.apteka.ua/article/761883", "published_at": "2026-12-14T14:07:22Z", "publisher_count": 1, "rank": 1, "reasons": ["Аптека.ua", "реимбурсация"], "signal": 65, "signal_base": 80, "signal_parts": {"a": 0.7, "e_type": 0.95, "eng": 0, "p": 0, "portfolio": 0}, "source_id": "apteka_rss", "source_name": "Щотижневик АПТЕКА", "sources": [{"name": "Щотижневик АПТЕКА", "published_at": "2026-12-14T14:07:22Z", "source_id": "apteka_rss", "url": "https://www.apteka.ua/article/761883", "views": null}, {"name": "Щотижневик АПТЕКА (Telegram)", "published_at": "2026-12-14T14:08:47Z", "source_id": "apteca_tg", "url": "https://t.me/apteca/4891", "views": 751}], "story_group_id": "sg_4331621a", "title": "Реімбурсація: МОЗ пропонує змінити механізм оплати аптечним закладам за відпуск препаратів", "title_original": null, "tldr": "Міністерство охорони здоров’я (МОЗ) України оприлюднило проєкт постанови Кабінету Міністрів України «Про внесення змін до деяких постанов Кабінету Міністрів України щодо реалізації лікарських засобів і медичних вимробів, вартість яких підлягає реімбурсації».", "tldr_by": "rss", "trigger": "reimbursement_change", "url": "https://www.apteka.ua/article/761883"}, {"audiences": ["ra", "bd", "management"], "categories": ["regulation", "global"], "domain": "fda.gov", "entities": {"companies": [], "doc_number": null, "inn": []}, "first_seen_at": "2026-12-15T00:41:25Z", "format": "alert", "hot": false, "lane": "global", "lang": "en", "primary_url": "https://www.fda.gov/drugs/postmarket-drug-safety-information-patients-and-providers/cder-proposes-withdraw-approval-tavneos-avacopan-used-treat-severe-active-anti-neutrophil", "published_at": "2026-12-14T19:35:48Z", "publisher_count": 1, "rank": 2, "reasons": ["FDA", "отзыв регистрации"], "signal": 52, "signal_base": 57, "signal_parts": {"a": 1, "e_type": 0.85, "eng": null, "p": 0, "portfolio": 0}, "source_id": "fda_drugs", "source_name": "FDA Drugs", "sources": [{"name": "FDA Drugs", "published_at": "2026-12-14T19:35:48Z", "source_id": "fda_drugs", "url": "https://www.fda.gov/drugs/postmarket-drug-safety-information-patients-and-providers/cder-proposes-withdraw-approval-tavneos-avacopan-used-treat-severe-active-anti-neutrophil", "views": null}, {"name": "FDA Drugs", "published_at": "2026-12-14T19:37:34Z", "source_id": "fda_drugs", "url": "https://www.fda.gov/drugs/drug-alerts-and-statements/cder-proposes-withdraw-approval-tavneos", "views": null}], "story_group_id": "sg_4992d3cf", "title": "CDER предлагает отозвать одобрение Tavneos (авакопан) для лечения тяжелого активного ANCA-ассоциированного васкулита", "title_original": "CDER Proposes to Withdraw Approval of Tavneos (avacopan) Used to Treat Severe Active Anti-Neutrophil Cytoplasmic Autoantibody (ANCA)-Associated Vasculitis", "tldr": "CDER предлагает отозвать одобрение препарата Tavneos (авакопан), применяемого при тяжелом активном ANCA-ассоциированном васкулите.", "tldr_by": "claude", "trigger": null, "url": "https://www.fda.gov/drugs/postmarket-drug-safety-information-patients-and-providers/cder-proposes-withdraw-approval-tavneos-avacopan-used-treat-severe-active-anti-neutrophil"}, {"audiences": ["bd", "management", "ra"], "categories": ["rnd", "global"], "domain": "statnews.com", "entities": {"companies": ["FDA"], "doc_number": null, "inn": []}, "first_seen_at": "2026-12-15T00:41:25Z", "format": "release", "hot": false, "lane": "global", "lang": "en", "primary_url": "https://www.statnews.com/2026/12/14/biotech-news-eli-lilly-glp-1-pill-wins-another-fda-approval/", "published_at": "2026-12-14T17:53:53Z", "publisher_count": 1, "rank": 3, "reasons": ["STAT", "одобрение FDA/EMA"], "signal": 48, "signal_base": 55, "signal_parts": {"a": 0.7, "e_type": 0.85, "eng": null, "p": 0, "portfolio": 0}, "source_id": "statnews_pharma", "source_name": "STAT News", "sources": [{"name": "STAT News", "published_at": "2026-12-14T17:53:53Z", "source_id": "statnews_pharma", "url": "https://www.statnews.com/2026/12/14/biotech-news-eli-lilly-glp-1-pill-wins-another-fda-approval/", "views": null}], "story_group_id": "sg_af1c4f00", "title": "GLP-1-таблетка Lilly получила еще одно одобрение FDA", "title_original": "Lilly’s GLP-1 pill wins another FDA approval", "tldr": "FDA одобрило GLP-1-таблетку Foundayo компании Eli Lilly для лечения диабета 2 типа. Ранее препарат был известен как средство против ожирения.", "tldr_by": "claude", "trigger": "fda_ema_approval", "url": "https://www.statnews.com/2026/12/14/biotech-news-eli-lilly-glp-1-pill-wins-another-fda-approval/"}, {"audiences": ["bd", "management"], "categories": ["market", "global"], "domain": "nutraingredients.com", "entities": {"companies": [], "doc_number": null, "inn": []}, "first_seen_at": "2026-12-15T00:41:25Z", "format": "news", "hot": false, "lane": "global", "lang": "en", "primary_url": "https://www.nutraingredients.com/Article/2026/12/14/investment-group-led-by-sandlot-partners-to-acquire-nu-skin-enterprises-for-320m/", "published_at": "2026-12-14T15:45:28Z", "publisher_count": 1, "rank": 4, "reasons": ["NutraIngredients", "сделка M\u0026A"], "signal": 46, "signal_base": 55, "signal_parts": {"a": 0.7, "e_type": 0.8, "eng": null, "p": 0, "portfolio": 0}, "source_id": "nutraingredients", "source_name": "NutraIngredients", "sources": [{"name": "NutraIngredients", "published_at": "2026-12-14T15:45:28Z", "source_id": "nutraingredients", "url": "https://www.nutraingredients.com/Article/2026/12/14/investment-group-led-by-sandlot-partners-to-acquire-nu-skin-enterprises-for-320m/", "views": null}], "story_group_id": "sg_8b236214", "title": "Инвестгруппа во главе с Sandlot Partners купит Nu Skin Enterprises за 320 млн долларов", "title_original": "Investment group led by Sandlot Partners to acquire Nu Skin Enterprises for $320M", "tldr": "Группа инвесторов во главе с Sandlot Partners купит Nu Skin за 320 млн долларов, по 5,30 доллара за акцию. Сделку ожидают закрыть в первой половине 2027 года, после чего компания станет частной и уйдет с NYSE.", "tldr_by": "claude", "trigger": null, "url": "https://www.nutraingredients.com/Article/2026/12/14/investment-group-led-by-sandlot-partners-to-acquire-nu-skin-enterprises-for-320m/"}, {"audiences": ["bd", "management"], "categories": ["market", "global"], "domain": "pharmexec.com", "entities": {"companies": [], "doc_number": null, "inn": []}, "first_seen_at": "2026-12-15T00:41:25Z", "format": "news", "hot": false, "lane": "global", "lang": "en", "primary_url": "https://www.pharmexec.com/view/astrazeneca-talks-acquire-rhythm-10-billion-report", "published_at": "2026-12-14T14:25:11Z", "publisher_count": 1, "rank": 5, "reasons": ["PharmExec", "сделка M\u0026A"], "signal": 45, "signal_base": 55, "signal_parts": {"a": 0.7, "e_type": 0.8, "eng": null, "p": 0, "portfolio": 0}, "source_id": "pharmexec", "source_name": "Pharmaceutical Executive", "sources": [{"name": "Pharmaceutical Executive", "published_at": "2026-12-14T14:25:11Z", "source_id": "pharmexec", "url": "https://www.pharmexec.com/view/astrazeneca-talks-acquire-rhythm-10-billion-report", "views": null}], "story_group_id": "sg_74fdc177", "title": "AstraZeneca ведет переговоры о покупке Rhythm за 10 млрд долларов: СМИ", "title_original": "AstraZeneca in Talks to Acquire Rhythm for $10 Billion: Report", "tldr": "По имеющимся сообщениям, AstraZeneca близка к сделке по приобретению Rhythm Pharmaceuticals примерно за 10 млрд долларов.", "tldr_by": "claude", "trigger": null, "url": "https://www.pharmexec.com/view/astrazeneca-talks-acquire-rhythm-10-billion-report"}, {"audiences": ["bd", "management"], "categories": ["rnd", "global"], "domain": "statnews.com", "entities": {"companies": [], "doc_number": null, "inn": []}, "first_seen_at": "2026-12-15T00:41:25Z", "format": "news", "hot": false, "lane": "global", "lang": "en", "primary_url": "https://www.statnews.com/2026/12/14/bristol-myers-squibb-blood-thinner-trial/", "published_at": "2026-12-14T13:04:44Z", "publisher_count": 1, "rank": 6, "reasons": ["STAT", "клинические данные"], "signal": 44, "signal_base": 55, "signal_parts": {"a": 0.7, "e_type": 0.75, "eng": null, "p": 0, "portfolio": 0}, "source_id": "statnews_pharma", "source_name": "STAT News", "sources": [{"name": "STAT News", "published_at": "2026-12-14T13:04:44Z", "source_id": "statnews_pharma", "url": "https://www.statnews.com/2026/12/14/bristol-myers-squibb-blood-thinner-trial/", "views": null}], "story_group_id": "sg_41ac8753", "title": "Антикоагулянт нового поколения от Bristol Myers Squibb и J\u0026J провалил еще одно ключевое исследование", "title_original": "Next-generation blood thinner from Bristol Myers Squibb, J\u0026J fails another key trial", "tldr": "Bristol Myers Squibb сообщила, что экспериментальный антикоагулянт не достиг успеха в крупном исследовании 3-й фазы.", "tldr_by": "claude", "trigger": null, "url": "https://www.statnews.com/2026/12/14/bristol-myers-squibb-blood-thinner-trial/"}, {"audiences": ["ra", "qa", "marketing"], "categories": ["quality"], "domain": "dec.gov.ua", "entities": {"companies": [], "doc_number": null, "inn": []}, "first_seen_at": "2026-12-15T00:41:25Z", "format": "alert", "hot": false, "lane": "regulator", "lang": "uk", "primary_url": "https://www.dec.gov.ua/materials/shhodo-vnesennya-zmin-do-instrukczij-dlya-medychnogo-zastosuvannya-likarskyh-zasobiv-shho-mistyat-mesalazyn-mesalazine-6/", "published_at": "2026-12-14T09:11:10Z", "publisher_count": 1, "rank": 7, "reasons": ["ДЕЦ", "безопасность препарата"], "signal": 42, "signal_base": 56, "signal_parts": {"a": 1, "e_type": 0.8, "eng": null, "p": 0, "portfolio": 0}, "source_id": "dec_latest", "source_name": "ДЕЦ МОЗ", "sources": [{"name": "ДЕЦ МОЗ", "published_at": "2026-12-14T09:11:10Z", "source_id": "dec_latest", "url": "https://www.dec.gov.ua/materials/shhodo-vnesennya-zmin-do-instrukczij-dlya-medychnogo-zastosuvannya-likarskyh-zasobiv-shho-mistyat-mesalazyn-mesalazine-6/", "views": null}, {"name": "ДЕЦ МОЗ", "published_at": "2026-12-14T09:11:10Z", "source_id": "dec_latest", "url": "https://www.dec.gov.ua/materials/shhodo-vnesennya-zmin-do-instrukczij-dlya-medychnogo-zastosuvannya-likarskyh-zasobiv-shho-mistyat-mesalazyn-mesalazine-5/", "views": null}], "story_group_id": "sg_0b7e59f3", "title": "Щодо внесення змін до інструкцій для медичного застосування лікарських засобів, що містять месалазин (mesalazine)", "title_original": null, "tldr": "Відповідно до пункту 8 розділу IV Порядку проведення експертизи заявник повинен вносити зміни до інструкції для медичного застосування лікарського засобу у разі отримання нових даних, включаючи приведення інструкції для медичного застосування у відповідність до затвердженої інструкції для медичного застосування…", "tldr_by": "rss", "trigger": null, "url": "https://www.dec.gov.ua/materials/shhodo-vnesennya-zmin-do-instrukczij-dlya-medychnogo-zastosuvannya-likarskyh-zasobiv-shho-mistyat-mesalazyn-mesalazine-6/"}, {"audiences": ["qa", "ra", "management"], "categories": ["quality", "global"], "domain": "fda.gov", "entities": {"companies": [], "doc_number": null, "inn": []}, "first_seen_at": "2026-12-15T00:41:25Z", "format": "alert", "hot": false, "lane": "global", "lang": "en", "primary_url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/b-braun-medical-inc-issues-nationwide-recall-certain-b3-low-volume-bloodlines-due-potential-blood", "published_at": "2026-12-14T05:00:00Z", "publisher_count": 1, "rank": 8, "reasons": ["FDA", "отзыв серии"], "signal": 41, "signal_base": 60, "signal_parts": {"a": 1, "e_type": 0.95, "eng": null, "p": 0, "portfolio": 0}, "source_id": "fda_medwatch", "source_name": "FDA MedWatch", "sources": [{"name": "FDA MedWatch", "published_at": "2026-12-14T05:00:00Z", "source_id": "fda_medwatch", "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/b-braun-medical-inc-issues-nationwide-recall-certain-b3-low-volume-bloodlines-due-potential-blood", "views": null}], "story_group_id": "sg_f8af2efd", "title": "B. Braun Medical отзывает по всей стране некоторые кровопроводящие магистрали B3 Low Volume из-за возможной утечки крови", "title_original": "B. Braun Medical Inc. Issues Nationwide Recall of Certain B3 Low Volume Bloodlines Due to Potential Blood Leakage", "tldr": "B. Braun Medical отзывает 11 партий магистралей B3 Low Volume (коды B3-3632M3705 и B3-4630M4705) до уровня больниц и медучреждений из-за возможной утечки крови.", "tldr_by": "claude", "trigger": null, "url": "https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/b-braun-medical-inc-issues-nationwide-recall-certain-b3-low-volume-bloodlines-due-potential-blood"}, {"audiences": ["ra", "marketing", "commercial"], "categories": ["otc", "global"], "domain": "nutraingredients.com", "entities": {"companies": ["FDA"], "doc_number": null, "inn": []}, "first_seen_at": "2026-12-15T00:41:25Z", "format": "news", "hot": false, "lane": "global", "lang": "en", "primary_url": "https://www.nutraingredients.com/Article/2026/12/14/innovation-doesnt-happen-without-help/", "published_at": "2026-12-14T15:38:26Z", "publisher_count": 1, "rank": 9, "reasons": ["NutraIngredients", "правила OTC и БАД", "наша категория БАД"], "signal": 40, "signal_base": 48, "signal_parts": {"a": 0.7, "e_type": 0.6, "eng": null, "p": 0, "portfolio": 0.5}, "source_id": "nutraingredients", "source_name": "NutraIngredients", "sources": [{"name": "NutraIngredients", "published_at": "2026-12-14T15:38:26Z", "source_id": "nutraingredients", "url": "https://www.nutraingredients.com/Article/2026/12/14/innovation-doesnt-happen-without-help/", "views": null}], "story_group_id": "sg_8cc37168", "title": "Инновации не происходят без помощи", "title_original": "Innovation doesn’t happen without help", "tldr": "CRN сообщает, что в 2026 году участвовала в обсуждениях с FDA по определению диетических ингредиентов, прозрачности процедуры GRAS и регуляторным путям для новых ингредиентов, включая пробиотики и пептиды.", "tldr_by": "claude", "trigger": null, "url": "https://www.nutraingredients.com/Article/2026/12/14/innovation-doesnt-happen-without-help/"}, {"audiences": ["ra", "management", "qa"], "categories": ["regulation"], "domain": "dls.gov.ua", "entities": {"companies": ["МОЗ України"], "doc_number": null, "inn": []}, "first_seen_at": "2026-12-15T00:41:25Z", "format": "document", "hot": false, "lane": "regulator", "lang": "uk", "primary_url": "https://www.dls.gov.ua/news/%d0%b2-%d1%83%d0%ba%d1%80%d0%b0%d1%97%d0%bd%d1%96-%d0%b2%d0%bf%d0%b5%d1%80%d1%88%d0%b5-%d0%b7%d0%b0%d1%82%d0%b2%d0%b5%d1%80%d0%b4%d0%b6%d0%b5%d0%bd%d0%be-%d0%bd%d0%b0%d1%81%d1%82%d0%b0%d0%bd%d0%be/", "published_at": "2026-12-13T22:00:00Z", "publisher_count": 1, "rank": 10, "reasons": ["ДЛС", "новый нормативный акт"], "signal": 36, "signal_base": 60, "signal_parts": {"a": 1, "e_type": 0.9, "eng": null, "p": 0, "portfolio": 0}, "source_id": "dls_news", "source_name": "Держлікслужба — новини", "sources": [{"name": "Держлікслужба — новини", "published_at": "2026-12-13T22:00:00Z", "source_id": "dls_news", "url": "https://www.dls.gov.ua/news/%d0%b2-%d1%83%d0%ba%d1%80%d0%b0%d1%97%d0%bd%d1%96-%d0%b2%d0%bf%d0%b5%d1%80%d1%88%d0%b5-%d0%b7%d0%b0%d1%82%d0%b2%d0%b5%d1%80%d0%b4%d0%b6%d0%b5%d0%bd%d0%be-%d0%bd%d0%b0%d1%81%d1%82%d0%b0%d0%bd%d0%be/", "views": null}], "story_group_id": "sg_db74dc6b", "title": "В Україні вперше затверджено Настанову з належної виробничої практики досліджуваних лікарських засобів для людини", "title_original": null, "tldr": "В Україні зроблено ще один важливий крок до гармонізації національного фармацевтичного регулювання з європейськими стандартами.", "tldr_by": "rss", "trigger": null, "url": "https://www.dls.gov.ua/news/%d0%b2-%d1%83%d0%ba%d1%80%d0%b0%d1%97%d0%bd%d1%96-%d0%b2%d0%bf%d0%b5%d1%80%d1%88%d0%b5-%d0%b7%d0%b0%d1%82%d0%b2%d0%b5%d1%80%d0%b4%d0%b6%d0%b5%d0%bd%d0%be-%d0%bd%d0%b0%d1%81%d1%82%d0%b0%d0%bd%d0%be/"}, {"audiences": ["management", "commercial", "marketing"], "categories": ["market", "global", "otc"], "domain": "nutraingredients.com", "entities": {"companies": [], "doc_number": null, "inn": []}, "first_seen_at": "2026-12-15T00:41:25Z", "format": "analysis", "hot": false, "lane": "global", "lang": "en", "primary_url": "https://www.nutraingredients.com/Article/2026/12/14/this-weeks-nutraverse-ashwagandha-in-the-netherlands-nsf-acquires-informed-sport-serratiopeptidase-in-the-eu/", "published_at": "2026-12-14T11:13:51Z", "publisher_count": 1, "rank": 11, "reasons": ["NutraIngredients", "дайджест", "наша категория БАД"], "signal": 36, "signal_base": 47, "signal_parts": {"a": 0.7, "e_type": 0.5, "eng": null, "p": 0, "portfolio": 0.6}, "source_id": "nutraingredients", "source_name": "NutraIngredients", "sources": [{"name": "NutraIngredients", "published_at": "2026-12-14T11:13:51Z", "source_id": "nutraingredients", "url": "https://www.nutraingredients.com/Article/2026/12/14/this-weeks-nutraverse-ashwagandha-in-the-netherlands-nsf-acquires-informed-sport-serratiopeptidase-in-the-eu/", "views": null}], "story_group_id": "sg_00c1f2dc", "title": "По миру нутрицевтики: ашваганда в Нидерландах, NSF покупает Informed Sport, серратиопептидаза в ЕС", "title_original": "Across the Nutraverse: Ashwagandha in the Netherlands, NSF acquires Informed Sport, serratiopeptidase in the EU", "tldr": "Нидерланды отозвали предложенный запрет листа ашваганды в добавках. NSF намерена купить у LGC бизнес спортивной сертификации и анализа, а EFSA признало серратиопептидазу безопасной при предложенных условиях; разрешения пока нет.", "tldr_by": "claude", "trigger": null, "url": "https://www.nutraingredients.com/Article/2026/12/14/this-weeks-nutraverse-ashwagandha-in-the-netherlands-nsf-acquires-informed-sport-serratiopeptidase-in-the-eu/"}, {"audiences": ["ra", "bd"], "categories": ["regulation"], "domain": "dec.gov.ua", "entities": {"companies": [], "doc_number": null, "inn": []}, "first_seen_at": "2026-12-15T00:41:25Z", "format": "document", "hot": false, "lane": "regulator", "lang": "uk", "primary_url": "https://www.dec.gov.ua/materials/perelik-suttyevyh-popravok-do-protokoliv-klinichnyh-vyprobuvan-ner-%e2%84%96-41-ntr-%e2%84%96-47-vid-26-11-2026/", "published_at": "2026-12-14T07:19:20Z", "publisher_count": 1, "rank": 12, "reasons": ["ДЕЦ", "регистрация ЛС"], "signal": 35, "signal_base": 49, "signal_parts": {"a": 1, "e_type": 0.55, "eng": null, "p": 0, "portfolio": 0}, "source_id": "dec_latest", "source_name": "ДЕЦ МОЗ", "sources": [{"name": "ДЕЦ МОЗ", "published_at": "2026-12-14T07:19:20Z", "source_id": "dec_latest", "url": "https://www.dec.gov.ua/materials/perelik-suttyevyh-popravok-do-protokoliv-klinichnyh-vyprobuvan-ner-%e2%84%96-41-ntr-%e2%84%96-47-vid-26-11-2026/", "views": null}], "story_group_id": "sg_21dfbf97", "title": "Перелік суттєвих поправок до протоколів клінічних випробувань НЕР № 41, НТР № 47 від 26.11.2026", "title_original": null, "tldr": "Оприлюднено перелік суттєвих поправок до протоколів клінічних випробувань: НЕР № 41, НТР № 47 від 26.11.2026.", "tldr_by": "claude", "trigger": null, "url": "https://www.dec.gov.ua/materials/perelik-suttyevyh-popravok-do-protokoliv-klinichnyh-vyprobuvan-ner-%e2%84%96-41-ntr-%e2%84%96-47-vid-26-11-2026/"}, {"audiences": ["ra", "bd"], "categories": ["regulation"], "domain": "dec.gov.ua", "entities": {"companies": ["МОЗ України"], "doc_number": "1878", "inn": []}, "first_seen_at": "2026-12-15T00:41:25Z", "format": "document", "hot": false, "lane": "regulator", "lang": "uk", "primary_url": "https://www.dec.gov.ua/materials/nakaz-moz-ukrayiny-vid-25-lystopada-2026-%e2%84%961878/", "published_at": "2026-12-14T07:18:22Z", "publisher_count": 1, "rank": 13, "reasons": ["ДЕЦ", "регистрация ЛС"], "signal": 35, "signal_base": 49, "signal_parts": {"a": 1, "e_type": 0.55, "eng": null, "p": 0, "portfolio": 0}, "source_id": "dec_latest", "source_name": "ДЕЦ МОЗ", "sources": [{"name": "ДЕЦ МОЗ", "published_at": "2026-12-14T07:18:22Z", "source_id": "dec_latest", "url": "https://www.dec.gov.ua/materials/nakaz-moz-ukrayiny-vid-25-lystopada-2026-%e2%84%961878/", "views": null}], "story_group_id": "sg_bf1d2596", "title": "Наказ МОЗ України від 25 листопада 2026 №1878", "title_original": null, "tldr": "Оприлюднено наказ МОЗ України від 25 листопада 2026 року №1878. Зміст документа не наведено.", "tldr_by": "claude", "trigger": null, "url": "https://www.dec.gov.ua/materials/nakaz-moz-ukrayiny-vid-25-lystopada-2026-%e2%84%961878/"}, {"audiences": ["management"], "categories": ["market", "global"], "domain": "ema.europa.eu", "entities": {"companies": ["EMA"], "doc_number": null, "inn": []}, "first_seen_at": "2026-12-15T00:41:25Z", "format": "news", "hot": false, "lane": "global", "lang": "en", "primary_url": "https://www.ema.europa.eu/en/news/electronic-product-information-epi-goes-live-submissions-start-vaccines", "published_at": "2026-12-14T11:00:00Z", "publisher_count": 1, "rank": 14, "reasons": ["EMA", "новость отрасли"], "signal": 35, "signal_base": 46, "signal_parts": {"a": 1, "e_type": 0.45, "eng": null, "p": 0, "portfolio": 0}, "source_id": "ema_news", "source_name": "EMA", "sources": [{"name": "EMA", "published_at": "2026-12-14T11:00:00Z", "source_id": "ema_news", "url": "https://www.ema.europa.eu/en/news/electronic-product-information-epi-goes-live-submissions-start-vaccines", "views": null}], "story_group_id": "sg_b959eb3e", "title": "Электронная информация о лекарствах (ePI) запущена: подача начинается с вакцин", "title_original": "Electronic product information (ePI) goes live: submissions start with vaccines", "tldr": "EMA, главы лекарственных агентств и Еврокомиссия открыли добровольную подачу электронной информации о лекарствах (ePI), начиная с вакцин. Поэтапное внедрение по новому фармацевтическому законодательству ЕС ожидается в ближайшие годы.", "tldr_by": "claude", "trigger": null, "url": "https://www.ema.europa.eu/en/news/electronic-product-information-epi-goes-live-submissions-start-vaccines"}, {"audiences": ["management"], "categories": ["market"], "domain": "t.me", "entities": {"companies": ["ВООЗ"], "doc_number": null, "inn": []}, "first_seen_at": "2026-12-15T00:41:25Z", "format": "news", "hot": false, "lane": "regulator", "lang": "uk", "primary_url": "https://t.me/NSZU_gov/3905", "published_at": "2026-12-14T15:32:22Z", "publisher_count": 1, "rank": 15, "reasons": ["НСЗУ", "новость отрасли"], "signal": 34, "signal_base": 41, "signal_parts": {"a": 1, "e_type": 0.45, "eng": 0, "p": 0, "portfolio": 0}, "source_id": "nszu_tg", "source_name": "НСЗУ (Telegram)", "sources": [{"name": "НСЗУ (Telegram)", "published_at": "2026-12-14T15:32:22Z", "source_id": "nszu_tg", "url": "https://t.me/NSZU_gov/3905", "views": 1590}], "story_group_id": "sg_729eec71", "title": "Дослідження онкологічної допомоги в Україні: доступність діагностики та лікування для пацієнтів", "title_original": null, "tldr": "В Україні представили результати комплексного дослідження «Оцінка спроможності системи онкологічної допомоги в Україні», підготовленого Бюро Всесвітньої організації охорони здоров’я (ВООЗ) спільно з Global Medical Knowledge Alliance (GMKA) в Україні за фінансової підтримки Європейського Союзу.", "tldr_by": "rss", "trigger": null, "url": "https://t.me/NSZU_gov/3905"}, {"audiences": ["management", "commercial"], "categories": ["market", "global"], "domain": "statnews.com", "entities": {"companies": [], "doc_number": null, "inn": []}, "first_seen_at": "2026-12-15T00:41:25Z", "format": "analysis", "hot": false, "lane": "global", "lang": "en", "primary_url": "https://www.statnews.com/2026/12/14/health-care-ceo-compensation-humana-medicare-advantage-strategy-health-care-inc/", "published_at": "2026-12-14T19:37:06Z", "publisher_count": 1, "rank": 16, "reasons": ["STAT", "дайджест"], "signal": 34, "signal_base": 37, "signal_parts": {"a": 0.7, "e_type": 0.5, "eng": null, "p": 0, "portfolio": 0}, "source_id": "statnews_pharma", "source_name": "STAT News", "sources": [{"name": "STAT News", "published_at": "2026-12-14T19:37:06Z", "source_id": "statnews_pharma", "url": "https://www.statnews.com/2026/12/14/health-care-ceo-compensation-humana-medicare-advantage-strategy-health-care-inc/", "views": null}], "story_group_id": "sg_c25078ed", "title": "Кто зарабатывает девятизначные суммы в здравоохранении и больницы в GTA 6", "title_original": "Who’s making nine figures in health care, and the hospital scene in GTA 6", "tldr": "В рассылке STAT Health Care Inc. сообщается о новом, пятом подряд ежегодном анализе вознаграждений гендиректоров в здравоохранении. Он охватывает выплаты за 2025 год.", "tldr_by": "claude", "trigger": null, "url": "https://www.statnews.com/2026/12/14/health-care-ceo-compensation-humana-medicare-advantage-strategy-health-care-inc/"}, {"audiences": ["management"], "categories": ["market", "global"], "domain": "statnews.com", "entities": {"companies": [], "doc_number": null, "inn": []}, "first_seen_at": "2026-12-15T00:41:25Z", "format": "news", "hot": false, "lane": "global", "lang": "en", "primary_url": "https://www.statnews.com/2026/12/14/ash-highlights-relay-therapeutics-financial-toxicity/", "published_at": "2026-12-14T21:20:00Z", "publisher_count": 1, "rank": 17, "reasons": ["STAT", "новость отрасли"], "signal": 34, "signal_base": 36, "signal_parts": {"a": 0.7, "e_type": 0.45, "eng": null, "p": 0, "portfolio": 0}, "source_id": "statnews_pharma", "source_name": "STAT News", "sources": [{"name": "STAT News", "published_at": "2026-12-14T21:20:00Z", "source_id": "statnews_pharma", "url": "https://www.statnews.com/2026/12/14/ash-highlights-relay-therapeutics-financial-toxicity/", "views": null}], "story_group_id": "sg_74e5c9e8", "title": "ASH highlights: Data on a drug for a rare blood vessel disorder and a look at ‘financial toxicity’", "title_original": null, "tldr": "Highlights from a hematology meeting include fresh data on a drug for a rare blood vessel disorder and Merck’s acquired treatment for chronic myeloid leukemia.", "tldr_by": "rss", "trigger": null, "url": "https://www.statnews.com/2026/12/14/ash-highlights-relay-therapeutics-financial-toxicity/"}, {"audiences": ["management"], "categories": ["market", "global"], "domain": "statnews.com", "entities": {"companies": [], "doc_number": null, "inn": []}, "first_seen_at": "2026-12-15T00:41:25Z", "format": "news", "hot": false, "lane": "global", "lang": "en", "primary_url": "https://www.statnews.com/2026/12/14/vascular-anomalies-blood-vessels-relay-therapeutics-zovegalisib-ash/", "published_at": "2026-12-14T21:00:00Z", "publisher_count": 1, "rank": 18, "reasons": ["STAT", "новость отрасли"], "signal": 34, "signal_base": 36, "signal_parts": {"a": 0.7, "e_type": 0.45, "eng": null, "p": 0, "portfolio": 0}, "source_id": "statnews_pharma", "source_name": "STAT News", "sources": [{"name": "STAT News", "published_at": "2026-12-14T21:00:00Z", "source_id": "statnews_pharma", "url": "https://www.statnews.com/2026/12/14/vascular-anomalies-blood-vessels-relay-therapeutics-zovegalisib-ash/", "views": null}], "story_group_id": "sg_fdf3d8ae", "title": "Relay Therapeutics drug shrinks lesions in patients with rare blood vessel disorder", "title_original": null, "tldr": "Vascular anomalies, a rare blood vessel disorder, could get a second treatment if promising data from Relay holds up in an expanded trial.", "tldr_by": "rss", "trigger": null, "url": "https://www.statnews.com/2026/12/14/vascular-anomalies-blood-vessels-relay-therapeutics-zovegalisib-ash/"}, {"audiences": ["management"], "categories": ["market", "global"], "domain": "pharmexec.com", "entities": {"companies": [], "doc_number": null, "inn": []}, "first_seen_at": "2026-12-15T00:41:25Z", "format": "news", "hot": false, "lane": "global", "lang": "en", "primary_url": "https://www.pharmexec.com/view/the-future-of-pharma-insights-in-the-age-of-synthetic-data", "published_at": "2026-12-14T18:00:00Z", "publisher_count": 1, "rank": 19, "reasons": ["PharmExec", "новость отрасли"], "signal": 32, "signal_base": 36, "signal_parts": {"a": 0.7, "e_type": 0.45, "eng": null, "p": 0, "portfolio": 0}, "source_id": "pharmexec", "source_name": "Pharmaceutical Executive", "sources": [{"name": "Pharmaceutical Executive", "published_at": "2026-12-14T18:00:00Z", "source_id": "pharmexec", "url": "https://www.pharmexec.com/view/the-future-of-pharma-insights-in-the-age-of-synthetic-data", "views": null}], "story_group_id": "sg_8f9123e2", "title": "The Future of Pharma Insights in the Age of Synthetic Data", "title_original": null, "tldr": "Assessing the potential value of synthetic data in combination with primary market research — not as a replacement.", "tldr_by": "rss", "trigger": null, "url": "https://www.pharmexec.com/view/the-future-of-pharma-insights-in-the-age-of-synthetic-data"}, {"audiences": ["commercial", "marketing", "management", "bd"], "categories": ["market", "competitors"], "domain": "t.me", "entities": {"companies": ["Юрія-Фарм"], "doc_number": null, "inn": []}, "first_seen_at": "2026-12-15T00:41:25Z", "format": "analysis", "hot": false, "lane": "market_ua", "lang": "uk", "primary_url": "https://thepharma.media/uk/business/44115-ingalyaciini-preparati-protituberkulyozni-zasobi-preparati-dlya-kontrolyu-krovotec-i-medicni-virobi-dlya-vvedennya-likiv-14122026", "published_at": "2026-12-14T08:38:55Z", "publisher_count": 1, "rank": 20, "reasons": ["Pharma Media", "данные рынка", "конкурент"], "signal": 31, "signal_base": 42, "signal_parts": {"a": 0.7, "e_type": 0.55, "eng": 0, "p": 0, "portfolio": 0.5}, "source_id": "thepharmamedia_tg", "source_name": "The Pharma Media (Telegram)", "sources": [{"name": "The Pharma Media (Telegram)", "published_at": "2026-12-14T08:38:55Z", "source_id": "thepharmamedia_tg", "url": "https://t.me/thepharmamedia/16757", "views": 300}], "story_group_id": "sg_4730f511", "title": "ЮРіЯ-ФАРМ у 2026 році: зростання виторгу, госпітальне лідерство та розвиток в Узбекистані", "title_original": null, "tldr": "ЮРіЯ-ФАРМ завершує 2026 рік із помітними результатами: виторг української виробничої компанії за дев’ять місяців зріс на 20,8%, група посіла друге місце на роздрібному фармринку Узбекистану за останній доступний 12-місячний період, а її закордонний завод пройшов модернізацію.", "tldr_by": "rss", "trigger": null, "url": "https://t.me/thepharmamedia/16757"}, {"audiences": ["management", "marketing"], "categories": ["market", "otc"], "domain": "t.me", "entities": {"companies": [], "doc_number": null, "inn": []}, "first_seen_at": "2026-12-15T00:41:25Z", "format": "news", "hot": false, "lane": "market_ua", "lang": "uk", "primary_url": "https://thepharma.media/uk/medicine/43455-ne-lise-probiotiki-yak-diyati-pri-disbiozi-rotovoyi-poroznini-ta-kiskivnika-18112026", "published_at": "2026-12-14T11:57:29Z", "publisher_count": 1, "rank": 21, "reasons": ["Pharma Media", "новость отрасли", "наша категория БАД"], "signal": 31, "signal_base": 40, "signal_parts": {"a": 0.7, "e_type": 0.45, "eng": 0, "p": 0, "portfolio": 0.5}, "source_id": "thepharmamedia_tg", "source_name": "The Pharma Media (Telegram)", "sources": [{"name": "The Pharma Media (Telegram)", "published_at": "2026-12-14T11:57:29Z", "source_id": "thepharmamedia_tg", "url": "https://t.me/thepharmamedia/16759", "views": 199}], "story_group_id": "sg_08d15b87", "title": "Не лише пробіотики: як діяти при дисбіозі ротової порожнини та кишківника", "title_original": null, "tldr": "При порушенні мікробіоти слизової рота і кишківника пацієнт розгублюється: до якого лікаря звертатися насамперед, які обстеження потрібні, чи варто робити популярні аналізи «на дисбактеріоз», що лікувати в першу чергу, чи всі пробіотики однаково показані?", "tldr_by": "rss", "trigger": null, "url": "https://t.me/thepharmamedia/16759"}, {"audiences": ["management", "commercial"], "categories": ["market", "global"], "domain": "statnews.com", "entities": {"companies": [], "doc_number": null, "inn": []}, "first_seen_at": "2026-12-15T00:41:25Z", "format": "analysis", "hot": false, "lane": "global", "lang": "en", "primary_url": "https://www.statnews.com/pharmalot/2026/12/14/astrazeneca-nearing-rhythm-deal-uk-mrna-cancer-therapy-guidance/", "published_at": "2026-12-14T14:28:32Z", "publisher_count": 1, "rank": 22, "reasons": ["STAT", "дайджест"], "signal": 30, "signal_base": 37, "signal_parts": {"a": 0.7, "e_type": 0.5, "eng": null, "p": 0, "portfolio": 0}, "source_id": "statnews_pharma", "source_name": "STAT News", "sources": [{"name": "STAT News", "published_at": "2026-12-14T14:28:32Z", "source_id": "statnews_pharma", "url": "https://www.statnews.com/pharmalot/2026/12/14/astrazeneca-nearing-rhythm-deal-uk-mrna-cancer-therapy-guidance/", "views": null}], "story_group_id": "sg_9311c6df", "title": "Pharmalittle: близкая сделка AstraZeneca, правила Великобритании по мРНК-терапиям рака и другое", "title_original": "Pharmalittle: We’re reading about a nearing AstraZeneca deal, U.K. rules on mRNA cancer therapies, and more", "tldr": "AstraZeneca близка к сделке по покупке Rhythm Pharmaceuticals. Приобретение дополнило бы разработки AstraZeneca в области GLP-1 препаратов против ожирения.", "tldr_by": "claude", "trigger": null, "url": "https://www.statnews.com/pharmalot/2026/12/14/astrazeneca-nearing-rhythm-deal-uk-mrna-cancer-therapy-guidance/"}, {"audiences": ["management"], "categories": ["market", "global"], "domain": "pharmexec.com", "entities": {"companies": [], "doc_number": null, "inn": []}, "first_seen_at": "2026-12-15T00:41:25Z", "format": "news", "hot": false, "lane": "global", "lang": "en", "primary_url": "https://www.pharmexec.com/view/design-the-customer-experience-before-you-build-the-model", "published_at": "2026-12-14T16:00:00Z", "publisher_count": 1, "rank": 23, "reasons": ["PharmExec", "новость отрасли"], "signal": 30, "signal_base": 36, "signal_parts": {"a": 0.7, "e_type": 0.45, "eng": null, "p": 0, "portfolio": 0}, "source_id": "pharmexec", "source_name": "Pharmaceutical Executive", "sources": [{"name": "Pharmaceutical Executive", "published_at": "2026-12-14T16:00:00Z", "source_id": "pharmexec", "url": "https://www.pharmexec.com/view/design-the-customer-experience-before-you-build-the-model", "views": null}], "story_group_id": "sg_daf35071", "title": "Design the Customer Experience Before You Build the Model", "title_original": null, "tldr": "Why customer experience design belongs at the start of product launch planning.", "tldr_by": "rss", "trigger": null, "url": "https://www.pharmexec.com/view/design-the-customer-experience-before-you-build-the-model"}, {"audiences": ["management"], "categories": ["market", "global"], "domain": "statnews.com", "entities": {"companies": [], "doc_number": null, "inn": []}, "first_seen_at": "2026-12-15T00:41:25Z", "format": "news", "hot": false, "lane": "global", "lang": "en", "primary_url": "https://www.statnews.com/2026/12/14/bristol-myers-squibb-facing-big-year-cristian-massacesi/", "published_at": "2026-12-14T15:55:48Z", "publisher_count": 1, "rank": 24, "reasons": ["STAT", "новость отрасли"], "signal": 30, "signal_base": 36, "signal_parts": {"a": 0.7, "e_type": 0.45, "eng": null, "p": 0, "portfolio": 0}, "source_id": "statnews_pharma", "source_name": "STAT News", "sources": [{"name": "STAT News", "published_at": "2026-12-14T15:55:48Z", "source_id": "statnews_pharma", "url": "https://www.statnews.com/2026/12/14/bristol-myers-squibb-facing-big-year-cristian-massacesi/", "views": null}], "story_group_id": "sg_f3d55bf0", "title": "Bristol Myers Squibb is facing a big year. For its new R\u0026D chief, it’s personal", "title_original": null, "tldr": "Bristol Myers Squibb's incoming head of R\u0026D entered drug development after watching cancer patients die and seeing his father suffer dementia.", "tldr_by": "rss", "trigger": null, "url": "https://www.statnews.com/2026/12/14/bristol-myers-squibb-facing-big-year-cristian-massacesi/"}, {"audiences": ["management"], "categories": ["market"], "domain": "fp.com.ua", "entities": {"companies": ["МОЗ України", "Укрфармагентство (Держлікслужба)"], "doc_number": null, "inn": []}, "first_seen_at": "2026-12-15T00:41:25Z", "format": "news", "hot": false, "lane": "market_ua", "lang": "uk", "primary_url": "https://www.fp.com.ua/shcho-peredbachaie-model-finansuvannia-ukrfarmagentstva/", "published_at": "2026-12-14T15:30:00Z", "publisher_count": 1, "rank": 25, "reasons": ["Фармацевт Практик", "новость отрасли"], "signal": 30, "signal_base": 36, "signal_parts": {"a": 0.7, "e_type": 0.45, "eng": null, "p": 0, "portfolio": 0}, "source_id": "fp_regulatory_rss", "source_name": "Фармацевт Практик", "sources": [{"name": "Фармацевт Практик", "published_at": "2026-12-14T15:30:00Z", "source_id": "fp_regulatory_rss", "url": "https://www.fp.com.ua/shcho-peredbachaie-model-finansuvannia-ukrfarmagentstva/", "views": null}], "story_group_id": "sg_3dc86d5a", "title": "Що передбачає модель фінансування Укрфармагентства", "title_original": null, "tldr": "У державному бюджеті на 2027 р. передбачено фінансування Українського фармацевтичного агентства (УФА), але це лише частина коштів.", "tldr_by": "rss", "trigger": null, "url": "https://www.fp.com.ua/shcho-peredbachaie-model-finansuvannia-ukrfarmagentstva/"}]}</script>
+  <script>
+    (function () {
+      'use strict';
+
+      var raw = JSON.parse(document.getElementById('feed-data').textContent);
+      var allItems = raw.items || [];
+      var sourceHealth = raw.sourceHealth || [];
+
+      var LANE_LABELS = {
+        market_ua: 'Рынок UA',
+        regulator: 'Регуляторика UA',
+        global: 'Глобал & R&D',
+        competitor: 'Конкуренты'
+      };
+      var CAT_LABELS = {
+        regulation: 'Регуляторика',
+        quality: 'Качество',
+        pricing: 'Цены и возмещение',
+        competitors: 'Конкуренты',
+        rnd: 'R&D',
+        otc: 'OTC / БАД',
+        market: 'Рынок',
+        global: 'Глобал'
+      };
+      var AUD_LABELS = {
+        management: 'Руководство',
+        bd: 'BD',
+        commercial: 'Коммерция',
+        ra: 'Регистрация (RA)',
+        qa: 'Качество (QA)',
+        marketing: 'Маркетинг'
+      };
+      var FMT_LABELS = {
+        document: 'Документ',
+        alert: 'Алерт',
+        news: 'Новость',
+        analysis: 'Аналитика',
+        release: 'Релиз'
+      };
+      var TRIGGER_LABELS = {
+        reimbursement_change: 'Реимбурсация',
+        fda_ema_approval: 'FDA / EMA',
+        regulatory_alert: 'Регуляторный алерт',
+        safety_alert: 'Безопасность',
+        competitor_move: 'Конкуренты'
+      };
+
+      var state = {
+        sort: 'trending',
+        view: 'list',
+        query: '',
+        quick: null,
+        savedOnly: false,
+        filtersOpen: false,
+        activeGroup: 'categories',
+        onlyInn: false,
+        filters: { categories: {}, audiences: {}, lanes: {}, formats: {} },
+        kanbanLanes: ['regulator', 'market_ua', 'global'],
+        savedIds: loadIdSet('pt-axis-saved'),
+        hiddenIds: loadIdSet('pt-axis-hidden'),
+        openSourcesIds: new Set(),
+        expandedTitleIds: new Set(),
+        lastHiddenId: null
+      };
+
+      function loadIdSet(key) {
+        try {
+          var arr = JSON.parse(localStorage.getItem(key) || '[]');
+          return new Set(Array.isArray(arr) ? arr : []);
+        } catch (e) {
+          return new Set();
+        }
+      }
+      function saveIdSet(key, set) {
+        try { localStorage.setItem(key, JSON.stringify(Array.from(set))); } catch (e) {}
+      }
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function signalTier(val) {
+        if (val >= 55) return 'hot';
+        if (val >= 40) return 'high';
+        if (val >= 30) return 'mid';
+        return 'low';
+      }
+
+      function formatAge(iso) {
+        var ref = new Date('2026-12-15T00:42:15Z').getTime();
+        var t = Date.parse(iso || '');
+        if (!isFinite(t)) return 'недавно';
+        var mins = Math.max(1, Math.round((ref - t) / 60000));
+        if (mins < 60) return mins + ' мин назад';
+        var hrs = Math.round(mins / 60);
+        if (hrs < 24) return hrs + ' ч назад';
+        var days = Math.round(hrs / 24);
+        return days + ' дн назад';
+      }
+
+      function sourceWord(n) {
+        if (n % 10 === 1 && n % 100 !== 11) return n + ' источник';
+        if (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) return n + ' источника';
+        return n + ' источников';
+      }
+
+      function storyWord(n) {
+        if (n % 10 === 1 && n % 100 !== 11) return n + ' сюжет';
+        if (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) return n + ' сюжета';
+        return n + ' сюжетов';
+      }
+
+      function matchesQuick(item, quick) {
+        if (!quick) return true;
+        var hay = (item.title + ' ' + (item.tldr || '') + ' ' + (item.trigger || '') + ' ' + (item.reasons || []).join(' ')).toLowerCase();
+        if (quick === 'reimb') return hay.indexOf('реімбурсац') !== -1 || hay.indexOf('реимбурсац') !== -1 || (item.categories || []).indexOf('pricing') !== -1;
+        if (quick === 'fda') return hay.indexOf('fda') !== -1 || hay.indexOf('ema') !== -1 || hay.indexOf('cder') !== -1;
+        if (quick === 'reg_ua') return item.lane === 'regulator';
+        return true;
+      }
+
+      function matchesGroup(values, map) {
+        var inc = [], exc = [];
+        Object.keys(map).forEach(function (k) {
+          if (map[k] === 'include') inc.push(k);
+          if (map[k] === 'exclude') exc.push(k);
+        });
+        for (var i = 0; i < exc.length; i++) {
+          if (values.indexOf(exc[i]) !== -1) return false;
+        }
+        if (inc.length > 0) {
+          return inc.some(function (k) { return values.indexOf(k) !== -1; });
+        }
+        return true;
+      }
+
+      function getFilteredItems() {
+        var q = state.query.trim().toLowerCase();
+        var list = allItems.filter(function (it) {
+          if (state.hiddenIds.has(it.story_group_id)) return false;
+          if (state.savedOnly && !state.savedIds.has(it.story_group_id)) return false;
+          if (!matchesQuick(it, state.quick)) return false;
+          if (state.onlyInn && !(it.entities && it.entities.inn && it.entities.inn.length)) return false;
+          if (!matchesGroup(it.categories || [], state.filters.categories)) return false;
+          if (!matchesGroup(it.audiences || [], state.filters.audiences)) return false;
+          if (!matchesGroup([it.lane], state.filters.lanes)) return false;
+          if (!matchesGroup([it.format], state.filters.formats)) return false;
+          if (q) {
+            var companies = (it.entities && it.entities.companies || []).join(' ');
+            var srcNames = (it.sources || []).map(function (s) { return s.name; }).join(' ');
+            var blob = [it.title, it.title_original, it.tldr, it.domain, it.source_name, companies, srcNames, (it.reasons || []).join(' ')].join(' ').toLowerCase();
+            if (blob.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        list.sort(function (a, b) {
+          if (state.sort === 'day') {
+            return Date.parse(b.published_at || '') - Date.parse(a.published_at || '');
+          }
+          if (state.sort === 'week') {
+            return (b.signal_base || b.signal || 0) - (a.signal_base || a.signal || 0);
+          }
+          if (state.sort === 'month') {
+            return (b.publisher_count || 1) - (a.publisher_count || 1) || (b.signal || 0) - (a.signal || 0);
+          }
+          return (a.rank || 999) - (b.rank || 999);
+        });
+        return list;
+      }
+
+      function countActiveFilters() {
+        var count = state.onlyInn ? 1 : 0;
+        Object.keys(state.filters).forEach(function (g) {
+          Object.keys(state.filters[g]).forEach(function (k) {
+            if (state.filters[g][k]) count++;
+          });
+        });
+        return count;
+      }
+
+      function renderHighlights() {
+        var top = allItems.slice(0, 6);
+        var wrap = document.getElementById('top-highlights');
+        wrap.innerHTML = top.map(function (it, idx) {
+          var isHot = idx === 0 || it.hot;
+          var tier = signalTier(it.signal || 0);
+          return (
+            '<article class="highlight-card' + (isHot ? ' is-hot' : '') + '" data-lane="' + esc(it.lane) + '">' +
+              '<div class="highlight-top">' +
+                '<span class="highlight-rank">' + (isHot ? '🔥 ' : '') + '#' + (idx + 1) + '</span>' +
+                (it.trigger ? '<span class="trigger-chip">' + esc(TRIGGER_LABELS[String(it.trigger).toLowerCase()] || it.trigger) + '</span>' : '') +
+                '<span class="lane-badge lane--' + esc(it.lane) + '">' + esc(LANE_LABELS[it.lane] || it.lane) + '</span>' +
+              '</div>' +
+              '<a class="highlight-title" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' + esc(it.title) + '</a>' +
+              '<div class="card-footer">' +
+                '<span class="signal-pill" data-tier="' + tier + '">Сигнал ' + esc(it.signal) + '</span>' +
+                '<span class="feed-domain" style="margin-left:auto"><span class="domain-dot" aria-hidden="true">' + esc((it.domain || '?')[0].toUpperCase()) + '</span>' + esc(it.domain) + '</span>' +
+                '<span class="feed-age">' + esc(formatAge(it.published_at)) + '</span>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      function renderCard(it, displayRank, compact) {
+        var tier = signalTier(it.signal || 0);
+        var isSaved = state.savedIds.has(it.story_group_id);
+        var sources = it.sources && it.sources.length ? it.sources : [{ name: it.source_name, url: it.url, published_at: it.published_at }];
+        var companies = (it.entities && it.entities.companies || []).filter(Boolean);
+        var needsExpand = !compact && (it.title || '').length > 105;
+
+        var srcRows = sources.map(function (s) {
+          var host = '';
+          try { host = new URL(s.url).hostname.replace(/^www\./, ''); } catch (e) {}
+          return (
+            '<li class="source-row">' +
+              '<a class="source-name" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">' + esc(s.name) + '</a>' +
+              (host ? '<span class="source-meta">' + esc(host) + '</span>' : '') +
+              '<span class="source-meta">' + esc(formatAge(s.published_at)) + '</span>' +
+              (s.views ? '<span class="source-meta">👁 ' + esc(s.views) + '</span>' : '') +
+            '</li>'
+          );
+        }).join('');
+
+        var srcOpen = state.openSourcesIds.has(it.story_group_id);
+        var titleExpanded = state.expandedTitleIds.has(it.story_group_id);
+
+        return (
+          '<article class="feed-item' + (compact ? ' feed-item--compact' : '') + '" data-id="' + esc(it.story_group_id) + '">' +
+            '<div class="rank-chip">#' + displayRank + '</div>' +
+            '<div class="feed-main">' +
+              '<h3 class="feed-title"><a class="feed-title-link' + (titleExpanded ? ' is-expanded' : '') + '" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' + esc(it.title) + (it.hot ? ' 🔥' : '') + '</a></h3>' +
+              (needsExpand ? '<button type="button" class="expand-title-btn" data-action="expand-title" data-id="' + esc(it.story_group_id) + '">' + (titleExpanded ? 'Скрыть' : 'Полностью') + '</button>' : '') +
+              (it.title_original && it.title_original !== it.title ? '<p class="feed-original">' + esc(it.title_original) + '</p>' : '') +
+              (it.tldr ? '<p class="feed-tldr">' + (it.tldr_by === 'claude' ? '<span class="ai-mark" title="Синтезировано ИИ">AI</span>' : '') + esc(it.tldr) + '</p>' : '') +
+              '<div class="feed-domain"><span class="domain-dot" aria-hidden="true">' + esc((it.domain || '?')[0].toUpperCase()) + '</span>' + esc(it.domain) + '</div>' +
+              '<div class="feed-footer">' +
+                '<div class="feed-meta">' +
+                  '<span class="lane-badge lane--' + esc(it.lane) + '">' + esc(LANE_LABELS[it.lane] || it.lane) + '</span>' +
+                  '<span class="signal-pill" data-tier="' + tier + '">Сигнал ' + esc(it.signal) + '</span>' +
+                  (it.reasons || []).slice(0, compact ? 1 : 3).map(function (r) {
+                    return '<span class="reason-chip">' + esc(r) + '</span>';
+                  }).join('') +
+                  '<span class="feed-age">' + esc(formatAge(it.published_at)) + '</span>' +
+                '</div>' +
+                '<div class="feed-actions">' +
+                  '<button type="button" class="icon-btn' + (isSaved ? ' is-active' : '') + '" data-action="save" data-id="' + esc(it.story_group_id) + '" aria-pressed="' + (isSaved ? 'true' : 'false') + '" aria-label="Сохранить" title="Сохранить">' +
+                    '<svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.7 3.9 4.5 7.3 4.5c2 0 3.6 1.1 4.7 2.7 1.1-1.6 2.7-2.7 4.7-2.7 3.4 0 5.7 3.2 4.5 6.6-1.7 4.8-9.2 9.4-9.2 9.4z"/></svg>' +
+                  '</button>' +
+                  '<button type="button" class="icon-btn" data-action="hide" data-id="' + esc(it.story_group_id) + '" aria-label="Скрыть сюжет" title="Скрыть">' +
+                    '<svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.1A10.4 10.4 0 0 1 12 5c6.5 0 10 7 10 7a17.7 17.7 0 0 1-3.1 4.2M6.6 6.6C3.9 8.5 2 12 2 12s3.5 7 10 7a9.7 9.7 0 0 0 4.3-1"/></svg>' +
+                  '</button>' +
+                '</div>' +
+              '</div>' +
+              '<details class="sources-details" data-id="' + esc(it.story_group_id) + '"' + (srcOpen ? ' open' : '') + '>' +
+                '<summary class="sources-summary">' + esc(sourceWord(sources.length)) + '</summary>' +
+                '<div class="sources-panel">' +
+                  '<ul class="sources-list">' + srcRows + '</ul>' +
+                  (companies.length ? '<p class="sources-extra">Компании: ' + esc(companies.join(', ')) + '</p>' : '') +
+                '</div>' +
+              '</details>' +
+            '</div>' +
+          '</article>'
+        );
+      }
+
+      function buildFilterOptions() {
+        var groups = {
+          categories: { title: 'Категории', counts: {}, labels: CAT_LABELS },
+          audiences: { title: 'Отделы', counts: {}, labels: AUD_LABELS },
+          lanes: { title: 'Потоки', counts: {}, labels: LANE_LABELS },
+          formats: { title: 'Форматы', counts: {}, labels: FMT_LABELS }
+        };
+        allItems.forEach(function (it) {
+          (it.categories || []).forEach(function (c) { groups.categories.counts[c] = (groups.categories.counts[c] || 0) + 1; });
+          (it.audiences || []).forEach(function (a) { groups.audiences.counts[a] = (groups.audiences.counts[a] || 0) + 1; });
+          if (it.lane) groups.lanes.counts[it.lane] = (groups.lanes.counts[it.lane] || 0) + 1;
+          if (it.format) groups.formats.counts[it.format] = (groups.formats.counts[it.format] || 0) + 1;
+        });
+        return groups;
+      }
+
+      function renderFilters(mountEl, filteredCount) {
+        if (!state.filtersOpen) {
+          mountEl.innerHTML = renderActiveChipsHtml();
+          return;
+        }
+        var groups = buildFilterOptions();
+        var activeCount = countActiveFilters();
+        var cur = groups[state.activeGroup] || groups.categories;
+
+        var triggers = Object.keys(groups).map(function (gKey) {
+          var selCount = Object.keys(state.filters[gKey]).filter(function (k) { return state.filters[gKey][k]; }).length;
+          return (
+            '<button type="button" class="feed-filter-trigger' + (selCount ? ' has-selection' : '') + '" data-filter-group="' + gKey + '" aria-expanded="' + (state.activeGroup === gKey ? 'true' : 'false') + '">' +
+              '<span>' + esc(groups[gKey].title) + '</span>' +
+              (selCount ? '<span class="filter-count">' + selCount + '</span>' : '') +
+            '</button>'
+          );
+        }).join('');
+
+        var optionsHtml = Object.keys(cur.counts).map(function (key) {
+          var mode = state.filters[state.activeGroup][key] || 'none';
+          return (
+            '<div class="feed-filter-option">' +
+              '<span class="feed-filter-option-name">' + esc(cur.labels[key] || key) + '</span>' +
+              '<span class="feed-filter-option-count">' + cur.counts[key] + '</span>' +
+              '<div class="feed-filter-choice" role="group" aria-label="' + esc(cur.labels[key] || key) + '">' +
+                '<button type="button" data-filter-group="' + state.activeGroup + '" data-filter-key="' + esc(key) + '" data-mode="include" aria-pressed="' + (mode === 'include' ? 'true' : 'false') + '">Только</button>' +
+                '<button type="button" data-filter-group="' + state.activeGroup + '" data-filter-key="' + esc(key) + '" data-mode="exclude" aria-pressed="' + (mode === 'exclude' ? 'true' : 'false') + '">Исключить</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        mountEl.innerHTML =
+          '<div class="feed-filters" id="feed-filters">' +
+            '<div class="feed-filter-header">' +
+              '<h3 class="feed-filter-title">Настройка ленты</h3>' +
+              '<button type="button" class="btn-sm" id="filter-reset-btn"' + (activeCount ? '' : ' disabled') + '>Сбросить</button>' +
+            '</div>' +
+            '<div class="feed-filter-groups">' + triggers + '</div>' +
+            '<div class="feed-filter-options-wrap"><div class="feed-filter-options">' + optionsHtml + '</div></div>' +
+            '<div class="feed-filter-flags">' +
+              '<label><input type="checkbox" id="inn-only-cb"' + (state.onlyInn ? ' checked' : '') + '> Только с МНН АстраФарм</label>' +
+              '<span class="feed-filter-status">Показано ' + filteredCount + ' из ' + allItems.length + '</span>' +
+            '</div>' +
+          '</div>' +
+          renderActiveChipsHtml();
+      }
+
+      function renderActiveChipsHtml() {
+        var groups = { categories: CAT_LABELS, audiences: AUD_LABELS, lanes: LANE_LABELS, formats: FMT_LABELS };
+        var chips = [];
+        Object.keys(state.filters).forEach(function (g) {
+          Object.keys(state.filters[g]).forEach(function (k) {
+            var mode = state.filters[g][k];
+            if (!mode) return;
+            chips.push(
+              '<button type="button" class="chip-active' + (mode === 'exclude' ? ' exclude' : '') + '" data-remove-group="' + g + '" data-remove-key="' + esc(k) + '">' +
+                '<span>' + (mode === 'exclude' ? '−' : '+') + ' ' + esc(groups[g][k] || k) + '</span>' +
+                '<span aria-hidden="true">×</span>' +
+              '</button>'
+            );
+          });
+        });
+        if (!chips.length) return '';
+        return '<div class="filter-chips">' + chips.join('') + '</div>';
+      }
+
+      function renderFeed() {
+        var items = getFilteredItems();
+        document.getElementById('saved-count').textContent = String(state.savedIds.size);
+        var activeFilters = countActiveFilters();
+        var badge = document.getElementById('filter-badge');
+        badge.hidden = activeFilters === 0;
+        badge.textContent = String(activeFilters);
+
+        var listView = document.getElementById('list-view');
+        var kanbanView = document.getElementById('kanban-view');
+        var listMount = document.getElementById('list-filter-mount');
+        var kanbanMount = document.getElementById('kanban-filter-mount');
+
+        if (state.view === 'list') {
+          listView.hidden = false;
+          kanbanView.hidden = true;
+          document.getElementById('list-count').textContent = storyWord(items.length);
+          renderFilters(listMount, items.length);
+          kanbanMount.innerHTML = '';
+          var body = document.getElementById('list-body');
+          body.innerHTML = items.length
+            ? items.map(function (it, idx) { return renderCard(it, idx + 1, false); }).join('')
+            : '<div class="empty-state">По выбранным условиям сюжетов нет. <button type="button" class="btn-sm" id="empty-reset-btn">Сбросить фильтры</button></div>';
+        } else {
+          listView.hidden = true;
+          kanbanView.hidden = false;
+          document.getElementById('kanban-count').textContent = storyWord(items.length);
+          listMount.innerHTML = '';
+          renderFilters(kanbanMount, items.length);
+          var colsEl = document.getElementById('kanban-columns');
+          colsEl.innerHTML = state.kanbanLanes.map(function (lane, colIdx) {
+            var colItems = items.filter(function (it) {
+              if (lane === 'competitor') {
+                return it.lane === 'competitor' || (it.categories || []).indexOf('competitors') !== -1;
+              }
+              return it.lane === lane;
+            });
+            var opts = Object.keys(LANE_LABELS).map(function (lk) {
+              return '<option value="' + lk + '"' + (lk === lane ? ' selected' : '') + '>' + esc(LANE_LABELS[lk]) + '</option>';
+            }).join('');
+            return (
+              '<section class="column kanban-column" data-lane="' + esc(lane) + '">' +
+                '<div class="column-header">' +
+                  '<select class="lane-select" data-col-idx="' + colIdx + '" aria-label="Поток колонки ' + (colIdx + 1) + '">' + opts + '</select>' +
+                  '<span class="column-tag">' + colItems.length + '</span>' +
+                '</div>' +
+                '<div class="column-body">' +
+                  (colItems.length
+                    ? colItems.map(function (it, idx) { return renderCard(it, idx + 1, true); }).join('')
+                    : '<div class="empty-state">Нет сюжетов в этом потоке</div>') +
+                '</div>' +
+              '</section>'
+            );
+          }).join('');
+        }
+      }
+
+      function renderHealthDialog() {
+        var okCount = sourceHealth.filter(function (s) { return s.status === 'ok'; }).length;
+        document.getElementById('health-summary').textContent = okCount + '/' + sourceHealth.length + ' источников';
+        document.getElementById('health-dialog-sub').textContent =
+          okCount + ' из ' + sourceHealth.length + ' источников отвечают штатно. Проблемных: ' + (sourceHealth.length - okCount) + '.';
+
+        var order = ['regulator', 'market_ua', 'global', 'competitor'];
+        var body = document.getElementById('health-dialog-body');
+        body.innerHTML = order.map(function (lane) {
+          var rows = sourceHealth.filter(function (s) { return s.lane === lane; });
+          if (!rows.length) return '';
+          var laneOk = rows.filter(function (s) { return s.status === 'ok'; }).length;
+          return (
+            '<section class="health-lane">' +
+              '<h2 class="health-lane-title"><span class="lane-badge lane--' + lane + '">' + esc(LANE_LABELS[lane]) + '</span><span>' + laneOk + '/' + rows.length + '</span></h2>' +
+              '<ul class="health-list">' +
+                rows.map(function (r) {
+                  var label = r.status === 'ok' ? '✓ OK' : (r.status === 'stale' ? '⚠ Устарел' : '✕ Блок');
+                  return (
+                    '<li class="health-row">' +
+                      '<span class="health-status" data-status="' + esc(r.status) + '">' + label + '</span>' +
+                      '<span class="health-name">' + esc(r.name) + '<code class="health-id">' + esc(r.id) + '</code></span>' +
+                      '<span class="health-meta">' + esc(r.items_24h || 0) + ' за 24 ч</span>' +
+                      (r.last_error ? '<span class="health-error">' + esc(r.last_error) + '</span>' : '') +
+                    '</li>'
+                  );
+                }).join('') +
+              '</ul>' +
+            '</section>'
+          );
+        }).join('');
+      }
+
+      function setTheme(choice) {
+        document.documentElement.setAttribute('data-theme', choice);
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) meta.content = choice === 'light' ? 'light' : 'dark';
+        try { localStorage.setItem('pt-axis-theme', choice); } catch (e) {}
+        document.querySelectorAll('#theme-switch button').forEach(function (btn) {
+          btn.setAttribute('aria-pressed', btn.dataset.themeChoice === choice ? 'true' : 'false');
+        });
+      }
+
+      function bindEvents() {
+        var curTheme = document.documentElement.getAttribute('data-theme') || 'axis-deep';
+        setTheme(curTheme);
+
+        document.getElementById('theme-switch').addEventListener('click', function (e) {
+          var btn = e.target.closest('button[data-theme-choice]');
+          if (btn) setTheme(btn.dataset.themeChoice);
+        });
+
+        document.getElementById('sort-tabs').addEventListener('click', function (e) {
+          var btn = e.target.closest('.sort-tab');
+          if (!btn) return;
+          state.sort = btn.dataset.sort;
+          document.querySelectorAll('.sort-tab').forEach(function (t) {
+            t.setAttribute('aria-selected', t === btn ? 'true' : 'false');
+          });
+          renderFeed();
+        });
+
+        document.querySelector('.view-toggle').addEventListener('click', function (e) {
+          var btn = e.target.closest('.view-toggle-btn');
+          if (!btn) return;
+          state.view = btn.dataset.view;
+          document.querySelectorAll('.view-toggle-btn').forEach(function (b) {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+          renderFeed();
+        });
+
+        var searchInput = document.getElementById('search-input');
+        var searchClear = document.getElementById('search-clear');
+        searchInput.addEventListener('input', function () {
+          state.query = searchInput.value;
+          searchClear.hidden = !state.query;
+          renderFeed();
+        });
+        searchClear.addEventListener('click', function () {
+          searchInput.value = '';
+          state.query = '';
+          searchClear.hidden = true;
+          renderFeed();
+          searchInput.focus();
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === '/' && document.activeElement !== searchInput && !e.metaKey && !e.ctrlKey) {
+            e.preventDefault();
+            searchInput.focus();
+          }
+        });
+
+        document.getElementById('brief-toggle').addEventListener('click', function (e) {
+          var body = document.getElementById('axis-brief-body');
+          var open = body.hidden;
+          body.hidden = !open;
+          e.currentTarget.setAttribute('aria-expanded', open ? 'true' : 'false');
+          e.currentTarget.textContent = open ? 'Свернуть' : 'Развернуть';
+        });
+
+        document.getElementById('highlights-toggle').addEventListener('click', function (e) {
+          var strip = document.getElementById('top-highlights');
+          var open = strip.hidden;
+          strip.hidden = !open;
+          e.currentTarget.setAttribute('aria-expanded', open ? 'true' : 'false');
+          e.currentTarget.textContent = open ? 'Свернуть' : 'Показать';
+        });
+
+        document.querySelector('.axis-brief-actions').addEventListener('click', function (e) {
+          var pill = e.target.closest('.axis-brief-pill');
+          if (!pill) return;
+          var key = pill.dataset.quick;
+          state.quick = state.quick === key ? null : key;
+          document.querySelectorAll('.axis-brief-pill').forEach(function (p) {
+            p.setAttribute('aria-pressed', p.dataset.quick === state.quick ? 'true' : 'false');
+          });
+          document.getElementById('quick-reset').hidden = !state.quick;
+          renderFeed();
+        });
+
+        document.getElementById('quick-reset').addEventListener('click', function () {
+          state.quick = null;
+          document.querySelectorAll('.axis-brief-pill').forEach(function (p) { p.setAttribute('aria-pressed', 'false'); });
+          this.hidden = true;
+          renderFeed();
+        });
+
+        document.getElementById('saved-only-btn').addEventListener('click', function () {
+          state.savedOnly = !state.savedOnly;
+          this.setAttribute('aria-pressed', state.savedOnly ? 'true' : 'false');
+          this.classList.toggle('is-on', state.savedOnly);
+          renderFeed();
+        });
+
+        function toggleFilterPanel() {
+          state.filtersOpen = !state.filtersOpen;
+          document.getElementById('filter-toggle').setAttribute('aria-expanded', state.filtersOpen ? 'true' : 'false');
+          document.getElementById('kanban-filter-toggle').setAttribute('aria-expanded', state.filtersOpen ? 'true' : 'false');
+          renderFeed();
+        }
+        document.getElementById('filter-toggle').addEventListener('click', toggleFilterPanel);
+        document.getElementById('kanban-filter-toggle').addEventListener('click', toggleFilterPanel);
+
+        document.querySelector('.dashboard').addEventListener('click', function (e) {
+          var grp = e.target.closest('.feed-filter-trigger');
+          if (grp) {
+            state.activeGroup = grp.dataset.filterGroup;
+            renderFeed();
+            return;
+          }
+          var modeBtn = e.target.closest('.feed-filter-choice button');
+          if (modeBtn) {
+            var g = modeBtn.dataset.filterGroup;
+            var k = modeBtn.dataset.filterKey;
+            var m = modeBtn.dataset.mode;
+            state.filters[g][k] = state.filters[g][k] === m ? undefined : m;
+            renderFeed();
+            return;
+          }
+          var rmChip = e.target.closest('.chip-active');
+          if (rmChip) {
+            delete state.filters[rmChip.dataset.removeGroup][rmChip.dataset.removeKey];
+            renderFeed();
+            return;
+          }
+          if (e.target.id === 'filter-reset-btn' || e.target.id === 'empty-reset-btn') {
+            state.filters = { categories: {}, audiences: {}, lanes: {}, formats: {} };
+            state.onlyInn = false;
+            state.query = '';
+            state.quick = null;
+            state.savedOnly = false;
+            document.getElementById('search-input').value = '';
+            document.getElementById('search-clear').hidden = true;
+            document.getElementById('saved-only-btn').classList.remove('is-on');
+            document.getElementById('saved-only-btn').setAttribute('aria-pressed', 'false');
+            document.querySelectorAll('.axis-brief-pill').forEach(function (p) { p.setAttribute('aria-pressed', 'false'); });
+            document.getElementById('quick-reset').hidden = true;
+            renderFeed();
+            return;
+          }
+          var expBtn = e.target.closest('[data-action="expand-title"]');
+          if (expBtn) {
+            var tid = expBtn.dataset.id;
+            var link = expBtn.previousElementSibling.querySelector('.feed-title-link');
+            var expanded = link.classList.toggle('is-expanded');
+            if (expanded) state.expandedTitleIds.add(tid);
+            else state.expandedTitleIds.delete(tid);
+            expBtn.textContent = expanded ? 'Скрыть' : 'Полностью';
+            return;
+          }
+          var saveBtn = e.target.closest('[data-action="save"]');
+          if (saveBtn) {
+            var sid = saveBtn.dataset.id;
+            if (state.savedIds.has(sid)) state.savedIds.delete(sid);
+            else state.savedIds.add(sid);
+            saveIdSet('pt-axis-saved', state.savedIds);
+            renderFeed();
+            return;
+          }
+          var hideBtn = e.target.closest('[data-action="hide"]');
+          if (hideBtn) {
+            var hid = hideBtn.dataset.id;
+            state.hiddenIds.add(hid);
+            state.lastHiddenId = hid;
+            saveIdSet('pt-axis-hidden', state.hiddenIds);
+            document.getElementById('undo-toast').hidden = false;
+            renderFeed();
+            return;
+          }
+        });
+
+        document.querySelector('.dashboard').addEventListener('toggle', function (e) {
+          if (e.target.classList && e.target.classList.contains('sources-details')) {
+            var did = e.target.dataset.id;
+            if (e.target.open) state.openSourcesIds.add(did);
+            else state.openSourcesIds.delete(did);
+          }
+        }, true);
+
+        document.querySelector('.dashboard').addEventListener('change', function (e) {
+          if (e.target.id === 'inn-only-cb') {
+            state.onlyInn = e.target.checked;
+            renderFeed();
+          } else if (e.target.classList.contains('lane-select')) {
+            var idx = Number(e.target.dataset.colIdx);
+            state.kanbanLanes[idx] = e.target.value;
+            renderFeed();
+          }
+        });
+
+        document.getElementById('undo-hide-btn').addEventListener('click', function () {
+          if (state.lastHiddenId) {
+            state.hiddenIds.delete(state.lastHiddenId);
+            state.lastHiddenId = null;
+            saveIdSet('pt-axis-hidden', state.hiddenIds);
+          }
+          document.getElementById('undo-toast').hidden = true;
+          renderFeed();
+        });
+
+        var dlg = document.getElementById('health-dialog');
+        if (!('commandForElement' in HTMLButtonElement.prototype)) {
+          document.getElementById('health-badge').addEventListener('click', function () {
+            dlg.showModal();
+          });
+        }
+        if (!('closedBy' in HTMLDialogElement.prototype)) {
+          var outside = function (e, d) {
+            var r = d.getBoundingClientRect();
+            return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+          };
+          var pressedOutside = false;
+          dlg.addEventListener('pointerdown', function (e) { pressedOutside = outside(e, dlg); });
+          dlg.addEventListener('pointerup', function (e) { if (pressedOutside && outside(e, dlg)) dlg.close(); });
+        }
+      }
+
+      renderHighlights();
+      renderHealthDialog();
+      bindEvents();
+      renderFeed();
+    })();
+  </script>
+</body>
+</html>
